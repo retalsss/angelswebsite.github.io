@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angel Wears</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#C9548A;--plum:#5E2A44;--blush:#F9D6E3;--cream:#FFF8F5;--gold:#C9A46A;
+--script:"Pinyon Script","Snell Roundhand",cursive;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);font-weight:300;color:var(--plum);background:var(--cream);line-height:1.6}
+body.noscroll{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.btn{display:inline-block;text-decoration:none;background:var(--rose);color:#fff;padding:13px 34px;border-radius:999px;font-weight:400;transition:background .2s}
+.btn:hover{background:var(--plum)}.btn.sm{padding:8px 24px;font-size:.92rem}.btn.full{width:100%}.btn[disabled]{opacity:.4;pointer-events:none}
+.script{font-family:var(--script);font-weight:400;color:var(--rose)}
+
+/* INTRO: curtains open as you scroll */
+#intro{height:240vh}
+.stage{--p:0;position:sticky;top:0;height:100vh;overflow:hidden;
+ background:repeating-linear-gradient(90deg,#FFF8F2 0 54px,#FADCE6 54px 108px)}
+.hero{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;text-align:center;padding:70px 6vw 0;
+ opacity:clamp(0,calc((var(--p) - .3)*2.5),1);pointer-events:none}
+body.ready .hero{pointer-events:auto}
+.hero img{height:17vh;margin-bottom:6px}
+.hero h1{font-size:clamp(4.2rem,16vw,7.5rem);line-height:1;color:var(--rose)}
+.hero .wears{font-family:var(--serif);letter-spacing:.6em;padding-left:.6em}
+.hero .tag{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.3;max-width:20ch;margin:24px 0 28px}
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;
+ background:linear-gradient(rgba(255,255,255,.18),transparent 30%,rgba(120,30,70,.12)),
+ repeating-linear-gradient(90deg,#E597B5 0,#F9D3E1 24px,#E18FB0 48px)}
+.curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 7px)}
+.curtain.l{left:0;transform-origin:left;transform:scaleX(calc(1 - var(--p)*.84))}
+.curtain.r{right:0;transform-origin:right;transform:scaleX(calc(1 - var(--p)*.84))}
+.valance{position:absolute;top:0;left:0;right:0;height:56px;z-index:4;background:linear-gradient(#F6BBD0,#E99BBB);border-bottom:3px solid var(--gold)}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,#E99BBB 0 17px,transparent 18px) 0 0/36px 18px repeat-x}
+.emblem{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;
+ opacity:max(0,calc(1 - var(--p)*3.5))}
+.emblem img{height:34vh;filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 34px rgba(255,255,255,.8))}
+.emblem .script{font-size:3rem;color:#fff;text-shadow:0 0 18px rgba(150,40,95,.5);margin-top:10px}
+.emblem small{margin-top:10px;color:#fff;letter-spacing:.2em;font-size:.82rem;text-shadow:0 0 10px rgba(150,40,95,.6)}
+
+.about{max-width:620px;margin:0 auto;padding:80px 7vw 50px;text-align:center}
+.about h2{font-size:2.8rem;line-height:1.2;margin-bottom:12px}
+.about p{font-family:var(--serif);font-size:1.3rem}
+footer{text-align:center;padding:50px 7vw 40px;background:linear-gradient(transparent,var(--blush))}
+footer .script{font-size:2.4rem}footer p{margin:6px 0 18px}
+
+/* TOP BAR */
+.bag{position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;z-index:60;width:46px;height:46px;border-radius:50%;
+ background:rgba(255,255,255,.9);box-shadow:0 4px 16px rgba(150,40,95,.2);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+body.ready .bag,body.noscroll .bag{opacity:1;pointer-events:auto}
+.bag b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:500;display:grid;place-items:center;padding:0 5px}
+.bag b:empty{display:none}
+
+/* JOURNAL */
+#journal{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:radial-gradient(circle at 50% 25%,#FFF4F7,#F6C6D9)}
+#journal.show{display:grid}
+.close{position:absolute;top:max(10px,env(safe-area-inset-top));left:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.5rem;line-height:1;z-index:5}
+.book{position:relative;width:min(84vw,390px);aspect-ratio:3/4.1;perspective:1500px}
+.cover{position:absolute;inset:0;z-index:3;border-radius:6px 20px 20px 6px;display:grid;place-content:center;justify-items:center;text-align:center;
+ background:linear-gradient(135deg,#F8BFD3,#EDA2BE);
+ box-shadow:inset 0 0 0 12px rgba(255,255,255,.16),inset 0 0 0 13px rgba(201,164,106,.75),0 24px 50px rgba(150,40,95,.3);
+ transform-origin:left center;transition:transform 1.2s cubic-bezier(.6,.05,.2,1),opacity .4s .9s}
+.cover.open{transform:rotateY(-172deg);opacity:0;pointer-events:none}
+.cover .script{color:#fff6e6;font-size:2.6rem;text-shadow:0 1px 0 var(--gold),0 0 10px rgba(201,164,106,.6);margin-bottom:34px}
+.lock{width:92px;height:84px;filter:drop-shadow(0 6px 8px rgba(120,60,30,.35));transition:transform .2s}.lock:hover{transform:scale(1.06)}
+.cover small{margin-top:14px;color:#fff;letter-spacing:.14em;font-size:.8rem}
+.leaf{position:absolute;inset:0;z-index:1;border-radius:6px 20px 20px 6px;padding:26px 24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;
+ transform-origin:left center;box-shadow:0 24px 50px rgba(150,40,95,.25),inset 0 0 0 1px rgba(201,164,106,.5)}
+.s0{background:repeating-linear-gradient(90deg,#FBD5E2 0 22px,#FFF6EE 22px 44px)}
+.s1{background:radial-gradient(circle,#F3A8C3 0 5px,transparent 6px) 0 0/30px 30px,#FFF6EE}
+.s2{background:repeating-linear-gradient(90deg,#F4B3CC 0 3px,#FDE6EE 3px 16px)}
+.s3{background:repeating-linear-gradient(90deg,#FFF6EE 0 22px,#FBD5E2 22px 44px)}
+.leaf.out{animation:out .33s forwards}.leaf.in{animation:in .6s}
+@keyframes out{to{transform:rotateY(-85deg);opacity:0}}@keyframes in{from{transform:rotateY(80deg);opacity:0}}
+.pic{position:relative;width:76%;aspect-ratio:4/5;background:linear-gradient(170deg,#fff,var(--blush) 60%,#F4B3CC);border:9px solid #fff;
+ box-shadow:0 8px 20px rgba(150,40,95,.2);transform:rotate(-2deg);display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:var(--rose);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic-wrap{position:relative}.pic-wrap::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,214,228,.85);transform:rotate(3deg);z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.leaf .nm{font-family:var(--script);font-size:2.2rem;color:var(--rose);line-height:1.1;margin-top:16px;background:rgba(255,248,245,.85);padding:2px 16px;border-radius:12px}
+.leaf .pr{font-family:var(--serif);font-size:1.2rem;margin:2px 0 10px}
+.pnav{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px;z-index:5}
+.pnav button{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.3rem}
+.pnav span{font-family:var(--serif);font-size:1.2rem;min-width:46px;text-align:center}
+
+/* SHEETS */
+#scrim{position:fixed;inset:0;z-index:40;background:rgba(94,42,68,.35);opacity:0;pointer-events:none;transition:opacity .4s}
+#scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:45;max-height:88vh;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 7vw max(26px,env(safe-area-inset-bottom));
+ transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+.sheet.show{transform:none}
+.sheet h3{font-family:var(--script);font-weight:400;font-size:2.4rem;color:var(--rose);line-height:1.2}
+.sheet .pr{font-family:var(--serif);font-size:1.3rem;margin-bottom:14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
+.chip{padding:8px 20px;border-radius:999px;border:1px solid #E7B5C8;background:#fff}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #F1D3DE}
+.row .info{flex:1}.row .info b{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #E7B5C8;background:#fff}
+.sum{display:flex;justify-content:space-between;padding:8px 0}
+.note{background:var(--blush);border-radius:16px;padding:12px 16px;margin:12px 0 18px;font-size:.95rem}
+.empty{text-align:center;padding:20px 0;font-family:var(--serif);font-style:italic;font-size:1.3rem}
+#toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:70;background:#fff;border-radius:999px;padding:10px 12px 10px 22px;
+ box-shadow:0 8px 28px rgba(150,40,95,.25);display:flex;gap:14px;align-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+
+/* CHECKOUT */
+#checkout{position:fixed;inset:0;z-index:50;overflow:auto;display:none;background:linear-gradient(180deg,#FFF4F7,#F9D6E3)}
+#checkout.show{display:block}
+.co{max-width:560px;margin:0 auto;padding:70px 7vw 60px}
+.co h2{font-family:var(--script);font-weight:400;font-size:3rem;color:var(--rose);line-height:1.2}
+.co p.sub{font-family:var(--serif);font-size:1.2rem;margin-bottom:20px}
+.co label{display:block;margin:16px 0 6px;font-size:.95rem}
+.co input,.co select,.co textarea{width:100%;font:inherit;font-size:1rem;color:var(--plum);padding:13px 16px;border:1px solid #E7B5C8;border-radius:16px;background:rgba(255,255,255,.9)}
+.co textarea{min-height:84px;resize:vertical}
+.co .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.co .hint{font-size:.85rem;opacity:.75;margin-top:4px}
+.box{background:rgba(255,255,255,.75);border-radius:22px;padding:18px 20px;margin:28px 0 20px}
+.box h4{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:6px}
+.err{color:#B0264F;font-size:.9rem;margin-top:6px;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<button class="bag" id="bagBtn" aria-label="Open cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9548A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagCount"></b></button>
+
+<div id="intro">
+  <div class="stage" id="stage">
+    <div class="hero">
+      <img src="logo.png" alt="">
+      <h1 class="script">Angel</h1>
+      <div class="wears">WEARS</div>
+      <p class="tag">You’re already an angel. Dress like it.</p>
+      <button class="btn" id="shopBtn">Shop now</button>
+    </div>
+    <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+    <div class="emblem"><img src="logo.png" alt="Angel Wears"><div class="script">Angel Wears</div><small>SCROLL TO OPEN</small></div>
+  </div>
+</div>
+
+<section class="about">
+  <h2 class="script">Soft, dreamy, heavenly</h2>
+  <p>Made for girls who feel like a princess every day. Blush pink, lace and pearls, in clothes and accessories.</p>
+</section>
+<footer>
+  <div class="script">Angel Wears</div>
+  <p>Follow us on Instagram.</p>
+  <a class="btn" href="https://www.instagram.com/angels.essential/" target="_blank" rel="noopener">@angels.essential</a>
+</footer>
+
+<!-- JOURNAL -->
+<div id="journal" aria-label="Shop journal">
+  <button class="close" id="jClose" aria-label="Close">×</button>
+  <div class="book">
+    <div class="leaf s0" id="leaf"></div>
+    <div class="cover" id="cover">
+      <div class="script">Angel Wears</div>
+      <button class="lock" id="lockBtn" aria-label="Unlock the journal">
+        <svg viewBox="0 0 24 22"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D59B"/><stop offset="1" stop-color="#B98B45"/></linearGradient></defs>
+        <path d="M12 21C-5 9 3-3 12 5c9-8 17 4 0 16z" fill="url(#gg)" stroke="#fff6e6" stroke-width=".5"/><circle cx="12" cy="9" r="1.6" fill="#8a5f2a"/><path d="M11.3 10h1.4l.5 4h-2.4z" fill="#8a5f2a"/></svg>
+      </button>
+      <small>TAP THE LOCK</small>
+    </div>
+  </div>
+  <div class="pnav" id="pnav" hidden><button id="prev" aria-label="Previous page">‹</button><span id="pcount"></span><button id="next" aria-label="Next page">›</button></div>
+</div>
+
+<div id="scrim"></div>
+<div class="sheet" id="pSheet"></div>
+<div class="sheet" id="cSheet"></div>
+<div id="toast"><span>Added to cart</span><button class="btn sm" id="toastBtn">View cart</button></div>
+
+<!-- CHECKOUT -->
+<div id="checkout">
+  <button class="close" id="coClose" aria-label="Back">‹</button>
+  <form class="co" id="coForm" novalidate>
+    <h2>Delivery details</h2>
+    <p class="sub">Cash on delivery. You pay when your order arrives.</p>
+    <label for="fn">Full name *</label><input id="fn" required autocomplete="name">
+    <label for="ph">Phone number *</label><input id="ph" inputmode="tel" required autocomplete="tel" placeholder="01012345678">
+    <div class="hint">Egyptian mobile number</div>
+    <label for="gov">Governorate *</label><select id="gov" required></select>
+    <div id="areaWrap" hidden><label for="area">Area in Cairo *</label><select id="area"></select></div>
+    <div id="cityWrap"><label for="city">City or area *</label><input id="city"></div>
+    <label for="st">Street *</label><input id="st" required>
+    <div class="two"><div><label for="bd">Building</label><input id="bd"></div><div><label for="fl">Floor</label><input id="fl"></div></div>
+    <label for="ap">Apartment</label><input id="ap">
+    <label for="lm">Address details (landmarks, etc.)</label><textarea id="lm"></textarea>
+    <label for="nt">Notes (optional)</label><textarea id="nt"></textarea>
+    <div class="box"><h4>Order summary</h4><div id="coItems"></div>
+      <div class="sum"><span>Delivery fee</span><span>Confirmed on WhatsApp</span></div>
+      <div class="sum"><b>Subtotal</b><b id="coTotal"></b></div></div>
+    <div class="err" id="err"></div>
+    <button class="btn full" type="submit">Place order on WhatsApp</button>
+  </form>
+</div>
+
+<script>
+/* ---- EDIT THESE ---- */
+const WA = "20XXXXXXXXXX"; // your WhatsApp number with country code, no + or spaces
+const P = [ // price 0 shows "Price soon". Add photo: img:"images/lace.jpg"
+  {name:"Lace set",price:0,sizes:["S","M","L"],img:""},
+  {name:"Halo tee",price:0,sizes:["S","M","L"],img:""},
+  {name:"Satin skirt",price:0,sizes:["S","M","L"],img:""},
+  {name:"Pearl hair clips",price:0,sizes:["One size"],img:""}
+];
+const GOV=["Cairo","Giza","Alexandria","Qalyubia","Port Said","Suez","Luxor","Aswan","Asyut","Beheira","Beni Suef","Dakahlia","Damietta","Fayoum","Gharbia","Ismailia","Kafr El Sheikh","Matrouh","Minya","Monufia","New Valley","North Sinai","Qena","Red Sea","Sharqia","Sohag","South Sinai"];
+const AREAS=["Nasr City","Heliopolis","Maadi","New Cairo","Madinaty","El Rehab","El Shorouk","Badr City","Zamalek","Downtown","Garden City","Mokattam","Abbasia","Zeitoun","El Nozha","Sheraton","Ain Shams","El Marg","Matareya","Shubra","Hadayek El Qobba","El Sayeda Zeinab","Manial","Dar El Salam","El Basatin","Helwan","15th of May","Other (write it in address details)"];
+/* -------------------- */
+const $=s=>document.querySelector(s), money=n=>n?n+" EGP":"Price soon";
+let cart=[], idx=0, busy=false, cur=0, size="";
+
+/* intro scroll */
+const intro=$("#intro"), stage=$("#stage");
+function prog(){const r=intro.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,scrollY/r));stage.style.setProperty("--p",p);document.body.classList.toggle("ready",p>.7)}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){intro.style.height="100vh";stage.style.setProperty("--p",1);document.body.classList.add("ready")}
+else{addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);prog()}
+
+/* sheets */
+function openSheet(el){closeSheets();el.classList.add("show");$("#scrim").classList.add("show")}
+function closeSheets(){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show"));$("#scrim").classList.remove("show")}
+$("#scrim").onclick=closeSheets;
+
+/* journal */
+const leaf=$("#leaf");
+function page(anim){const p=P[idx];leaf.className="leaf s"+(idx%4)+(anim?" in":"");
+ leaf.innerHTML=`<div class="pic-wrap" style="width:100%;display:flex;justify-content:center"><div class="pic">${p.img?`<img src="${p.img}" alt="${p.name}">`:"Your photo"}</div></div><div class="nm">${p.name}</div><div class="pr">${money(p.price)}</div><button class="btn sm" data-i="${idx}">View</button>`;
+ $("#pcount").textContent=(idx+1)+" / "+P.length}
+function turn(d){if(busy)return;busy=true;leaf.classList.add("out");setTimeout(()=>{idx=(idx+d+P.length)%P.length;page(true);busy=false},330)}
+function openJournal(){$("#cover").classList.remove("open");$("#pnav").hidden=true;idx=0;page(false);$("#journal").classList.add("show");document.body.classList.add("noscroll")}
+function closeJournal(){$("#journal").classList.remove("show");document.body.classList.remove("noscroll");closeSheets()}
+$("#shopBtn").onclick=openJournal;$("#jClose").onclick=closeJournal;
+$("#lockBtn").onclick=()=>{$("#cover").classList.add("open");setTimeout(()=>$("#pnav").hidden=false,900)};
+$("#prev").onclick=()=>turn(-1);$("#next").onclick=()=>turn(1);
+leaf.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)product(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheets()}});
+
+/* product sheet */
+function product(i){cur=i;const p=P[i];size=p.sizes[0];
+ $("#pSheet").innerHTML=`<h3>${p.name}</h3><div class="pr">${money(p.price)}</div><div>Size</div><div class="chips">${p.sizes.map((s,k)=>`<button class="chip${k?"":" on"}" data-s="${s}">${s}</button>`).join("")}</div><button class="btn full" id="addBtn">Add to cart</button><p class="note" style="margin-top:14px">Cash on delivery. Orders usually arrive within 24 to 48 hours.</p>`;
+ openSheet($("#pSheet"))}
+$("#pSheet").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){size=c.dataset.s;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c))}
+ if(e.target.id==="addBtn"){const f=cart.find(x=>x.i===cur&&x.s===size);f?f.q++:cart.push({i:cur,s:size,q:1});count();closeSheets();toast()}});
+
+/* cart */
+const total=()=>cart.reduce((a,x)=>a+P[x.i].price*x.q,0);
+function count(){const n=cart.reduce((a,x)=>a+x.q,0);$("#bagCount").textContent=n||""}
+let tt;function toast(){const t=$("#toast");t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)}
+function cartView(){const c=$("#cSheet");
+ c.innerHTML=`<h3>Your cart</h3>`+(cart.length?cart.map((x,k)=>`<div class="row"><div class="info"><b>${P[x.i].name}</b><div>${x.s} · ${money(P[x.i].price)}</div></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${x.q}</span><button data-k="${k}" data-d="1" aria-label="More">+</button></div></div>`).join("")+
+ `<div class="sum" style="margin-top:10px"><span>Subtotal</span><b>${money(total())}</b></div><div class="sum"><span>Delivery</span><span>Confirmed on WhatsApp</span></div><div class="note"><b>Cash on delivery.</b> You pay in cash when your order arrives.<br>Orders usually arrive within 24 to 48 hours.</div><button class="btn full" id="goCo">Checkout</button>`:`<div class="empty">Your cart is empty</div>`);
+ openSheet(c)}
+$("#bagBtn").onclick=cartView;$("#toastBtn").onclick=()=>{$("#toast").classList.remove("show");cartView()};
+$("#cSheet").addEventListener("click",e=>{const b=e.target.closest("[data-k]");
+ if(b){const x=cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.k,1);count();cartView()}
+ if(e.target.id==="goCo"){closeSheets();openCheckout()}});
+
+/* checkout */
+$("#gov").innerHTML=`<option value="">Select your governorate</option>`+GOV.map(g=>`<option>${g}</option>`).join("");
+$("#area").innerHTML=`<option value="">Select your area</option>`+AREAS.map(a=>`<option>${a}</option>`).join("");
+$("#gov").onchange=e=>{const c=e.target.value==="Cairo";$("#areaWrap").hidden=!c;$("#cityWrap").hidden=c};
+function openCheckout(){$("#coItems").innerHTML=cart.map(x=>`<div class="sum"><span>${P[x.i].name} (${x.s}) × ${x.q}</span><span>${money(P[x.i].price*x.q)}</span></div>`).join("");
+ $("#coTotal").textContent=money(total());$("#checkout").classList.add("show");$("#checkout").scrollTop=0;document.body.classList.add("noscroll")}
+$("#coClose").onclick=()=>{$("#checkout").classList.remove("show");if(!$("#journal").classList.contains("show"))document.body.classList.remove("noscroll")};
+$("#coForm").onsubmit=e=>{e.preventDefault();const v=id=>$("#"+id).value.trim(),cairo=v("gov")==="Cairo",err=$("#err");
+ if(!cart.length){err.textContent="Your cart is empty.";return}
+ if(!v("fn")||!v("ph")||!v("gov")||!v("st")||(cairo?!v("area"):!v("city"))){err.textContent="Please fill the fields marked with *.";return}
+ if(!/^01[0125]\d{8}$/.test(v("ph").replace(/[\s-]/g,""))){err.textContent="Enter a valid Egyptian mobile number, like 01012345678.";return}
+ err.textContent="";
+ const L=["New order, Angel Wears","",...cart.map(x=>`- ${P[x.i].name} (${x.s}) x${x.q}`),"",`Subtotal: ${money(total())}`,"Payment: cash on delivery","",
+ `Name: ${v("fn")}`,`Phone: ${v("ph")}`,`Governorate: ${v("gov")}`,`${cairo?"Area":"City"}: ${cairo?v("area"):v("city")}`,`Street: ${v("st")}`,
+ v("bd")&&`Building: ${v("bd")}`,v("fl")&&`Floor: ${v("fl")}`,v("ap")&&`Apartment: ${v("ap")}`,v("lm")&&`Details: ${v("lm")}`,v("nt")&&`Notes: ${v("nt")}`].filter(x=>x!==""&&x!==false||x==="");
+ location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n"))};
+</script>
+</body>
+</html>
