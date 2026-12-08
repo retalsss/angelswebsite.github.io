@@ -6,141 +6,1098 @@
 <title>Angel Wears</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--rose:#C9548A;--plum:#5E2A44;--blush:#F9D6E3;--cream:#FFF8F5;--gold:#C9A46A;
---script:"Pinyon Script","Snell Roundhand",cursive;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box;margin:0}
-body{font-family:var(--sans);font-weight:300;color:var(--plum);background:var(--cream);line-height:1.6}
-body.noscroll{overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.btn{display:inline-block;text-decoration:none;background:var(--rose);color:#fff;padding:13px 34px;border-radius:999px;font-weight:400;transition:background .2s}
-.btn:hover{background:var(--plum)}.btn.sm{padding:8px 24px;font-size:.92rem}.btn.full{width:100%}.btn[disabled]{opacity:.4;pointer-events:none}
-.script{font-family:var(--script);font-weight:400;color:var(--rose)}
+:root {
+  --rose: #C9548A;
+  --rose-deep: #9E3667;
+  --plum: #5E2A44;
+  --blush: #F8D3E0;
+  --blush-mid: #F1B3CA;
+  --cream: #FFF9F6;
+  --paper: #FDF6F0;
+  --gold: #C9A46A;
+  --gold-light: #F3DFB3;
+  --gold-dark: #9B7438;
+  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+}
 
-/* INTRO: curtains open as you scroll */
-#intro{height:240vh}
-.stage{--p:0;position:sticky;top:0;height:100vh;overflow:hidden;
- background:repeating-linear-gradient(90deg,#FFF8F2 0 54px,#FADCE6 54px 108px)}
-.hero{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;text-align:center;padding:70px 6vw 0;
- opacity:clamp(0,calc((var(--p) - .3)*2.5),1);pointer-events:none}
-body.ready .hero{pointer-events:auto}
-.hero img{height:17vh;margin-bottom:6px}
-.hero h1{font-size:clamp(4.2rem,16vw,7.5rem);line-height:1;color:var(--rose)}
-.hero .wears{font-family:var(--serif);letter-spacing:.6em;padding-left:.6em}
-.hero .tag{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.3;max-width:20ch;margin:24px 0 28px}
-.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;
- background:linear-gradient(rgba(255,255,255,.18),transparent 30%,rgba(120,30,70,.12)),
- repeating-linear-gradient(90deg,#E597B5 0,#F9D3E1 24px,#E18FB0 48px)}
-.curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 7px)}
-.curtain.l{left:0;transform-origin:left;transform:scaleX(calc(1 - var(--p)*.84))}
-.curtain.r{right:0;transform-origin:right;transform:scaleX(calc(1 - var(--p)*.84))}
-.valance{position:absolute;top:0;left:0;right:0;height:56px;z-index:4;background:linear-gradient(#F6BBD0,#E99BBB);border-bottom:3px solid var(--gold)}
-.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:radial-gradient(circle at 50% 0,#E99BBB 0 17px,transparent 18px) 0 0/36px 18px repeat-x}
-.emblem{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;
- opacity:max(0,calc(1 - var(--p)*3.5))}
-.emblem img{height:34vh;filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 34px rgba(255,255,255,.8))}
-.emblem .script{font-size:3rem;color:#fff;text-shadow:0 0 18px rgba(150,40,95,.5);margin-top:10px}
-.emblem small{margin-top:10px;color:#fff;letter-spacing:.2em;font-size:.82rem;text-shadow:0 0 10px rgba(150,40,95,.6)}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--plum);
+  background: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.noscroll { overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
-.about{max-width:620px;margin:0 auto;padding:80px 7vw 50px;text-align:center}
-.about h2{font-size:2.8rem;line-height:1.2;margin-bottom:12px}
-.about p{font-family:var(--serif);font-size:1.3rem}
-footer{text-align:center;padding:50px 7vw 40px;background:linear-gradient(transparent,var(--blush))}
-footer .script{font-size:2.4rem}footer p{margin:6px 0 18px}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--rose);
+  color: #fff;
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 22px rgba(201, 84, 138, 0.25);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s, box-shadow 0.25s;
+}
+.btn:hover {
+  background: var(--plum);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(94, 42, 68, 0.28);
+}
+.btn:active { transform: translateY(0); }
+.btn.sm { padding: 9px 24px; font-size: 0.9rem; }
+.btn.full { width: 100%; }
+.btn[disabled] { opacity: 0.4; pointer-events: none; }
+.script { font-family: var(--script); font-weight: 400; color: var(--rose); }
 
-/* TOP BAR */
-.bag{position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;z-index:60;width:46px;height:46px;border-radius:50%;
- background:rgba(255,255,255,.9);box-shadow:0 4px 16px rgba(150,40,95,.2);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
-body.ready .bag,body.noscroll .bag{opacity:1;pointer-events:auto}
-.bag b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:500;display:grid;place-items:center;padding:0 5px}
-.bag b:empty{display:none}
+/* =========================================
+   1. STAGE & CLICK-TO-OPEN CURTAINS
+   ========================================= */
+#intro {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, #FFF9F5 0 48px, #FCE3EC 48px 96px);
+}
 
-/* JOURNAL */
-#journal{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:radial-gradient(circle at 50% 25%,#FFF4F7,#F6C6D9)}
-#journal.show{display:grid}
-.close{position:absolute;top:max(10px,env(safe-area-inset-top));left:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.5rem;line-height:1;z-index:5}
-.book{position:relative;width:min(84vw,390px);aspect-ratio:3/4.1;perspective:1500px}
-.cover{position:absolute;inset:0;z-index:3;border-radius:6px 20px 20px 6px;display:grid;place-content:center;justify-items:center;text-align:center;
- background:linear-gradient(135deg,#F8BFD3,#EDA2BE);
- box-shadow:inset 0 0 0 12px rgba(255,255,255,.16),inset 0 0 0 13px rgba(201,164,106,.75),0 24px 50px rgba(150,40,95,.3);
- transform-origin:left center;transition:transform 1.2s cubic-bezier(.6,.05,.2,1),opacity .4s .9s}
-.cover.open{transform:rotateY(-172deg);opacity:0;pointer-events:none}
-.cover .script{color:#fff6e6;font-size:2.6rem;text-shadow:0 1px 0 var(--gold),0 0 10px rgba(201,164,106,.6);margin-bottom:34px}
-.lock{width:92px;height:84px;filter:drop-shadow(0 6px 8px rgba(120,60,30,.35));transition:transform .2s}.lock:hover{transform:scale(1.06)}
-.cover small{margin-top:14px;color:#fff;letter-spacing:.14em;font-size:.8rem}
-.leaf{position:absolute;inset:0;z-index:1;border-radius:6px 20px 20px 6px;padding:26px 24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;
- transform-origin:left center;box-shadow:0 24px 50px rgba(150,40,95,.25),inset 0 0 0 1px rgba(201,164,106,.5)}
-.s0{background:repeating-linear-gradient(90deg,#FBD5E2 0 22px,#FFF6EE 22px 44px)}
-.s1{background:radial-gradient(circle,#F3A8C3 0 5px,transparent 6px) 0 0/30px 30px,#FFF6EE}
-.s2{background:repeating-linear-gradient(90deg,#F4B3CC 0 3px,#FDE6EE 3px 16px)}
-.s3{background:repeating-linear-gradient(90deg,#FFF6EE 0 22px,#FBD5E2 22px 44px)}
-.leaf.out{animation:out .33s forwards}.leaf.in{animation:in .6s}
-@keyframes out{to{transform:rotateY(-85deg);opacity:0}}@keyframes in{from{transform:rotateY(80deg);opacity:0}}
-.pic{position:relative;width:76%;aspect-ratio:4/5;background:linear-gradient(170deg,#fff,var(--blush) 60%,#F4B3CC);border:9px solid #fff;
- box-shadow:0 8px 20px rgba(150,40,95,.2);transform:rotate(-2deg);display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:var(--rose);overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover}
-.pic-wrap{position:relative}.pic-wrap::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,214,228,.85);transform:rotate(3deg);z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.leaf .nm{font-family:var(--script);font-size:2.2rem;color:var(--rose);line-height:1.1;margin-top:16px;background:rgba(255,248,245,.85);padding:2px 16px;border-radius:12px}
-.leaf .pr{font-family:var(--serif);font-size:1.2rem;margin:2px 0 10px}
-.pnav{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px;z-index:5}
-.pnav button{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.3rem}
-.pnav span{font-family:var(--serif);font-size:1.2rem;min-width:46px;text-align:center}
+.hero {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 76px 6vw 24px;
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  pointer-events: none;
+}
+#intro.opened .hero {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+.hero img {
+  height: 15vh;
+  max-height: 120px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 6px 16px rgba(201, 84, 138, 0.18));
+}
+.hero h1 {
+  font-size: clamp(4.4rem, 15vw, 7.6rem);
+  line-height: 0.95;
+  color: var(--rose);
+}
+.hero .wears {
+  font-family: var(--serif);
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  letter-spacing: 0.65em;
+  padding-left: 0.65em;
+  margin-top: 4px;
+  color: var(--plum);
+}
+.hero .tag {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3.5vw, 1.55rem);
+  line-height: 1.35;
+  max-width: 22ch;
+  margin: 22px 0 30px;
+}
 
-/* SHEETS */
-#scrim{position:fixed;inset:0;z-index:40;background:rgba(94,42,68,.35);opacity:0;pointer-events:none;transition:opacity .4s}
-#scrim.show{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:45;max-height:88vh;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 7vw max(26px,env(safe-area-inset-bottom));
- transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
-.sheet.show{transform:none}
-.sheet h3{font-family:var(--script);font-weight:400;font-size:2.4rem;color:var(--rose);line-height:1.2}
-.sheet .pr{font-family:var(--serif);font-size:1.3rem;margin-bottom:14px}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
-.chip{padding:8px 20px;border-radius:999px;border:1px solid #E7B5C8;background:#fff}
-.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
-.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #F1D3DE}
-.row .info{flex:1}.row .info b{font-family:var(--serif);font-size:1.2rem;font-weight:600}
-.qty{display:flex;align-items:center;gap:10px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #E7B5C8;background:#fff}
-.sum{display:flex;justify-content:space-between;padding:8px 0}
-.note{background:var(--blush);border-radius:16px;padding:12px 16px;margin:12px 0 18px;font-size:.95rem}
-.empty{text-align:center;padding:20px 0;font-family:var(--serif);font-style:italic;font-size:1.3rem}
-#toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:70;background:#fff;border-radius:999px;padding:10px 12px 10px 22px;
- box-shadow:0 8px 28px rgba(150,40,95,.25);display:flex;gap:14px;align-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
-#toast.show{transform:translate(-50%,0)}
+/* Interactive Curtain Wrapper */
+.curtain-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+  transition: opacity 0.6s ease 0.9s, visibility 0.6s 0.9s;
+}
+#intro.opened .curtain-trigger {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
-/* CHECKOUT */
-#checkout{position:fixed;inset:0;z-index:50;overflow:auto;display:none;background:linear-gradient(180deg,#FFF4F7,#F9D6E3)}
-#checkout.show{display:block}
-.co{max-width:560px;margin:0 auto;padding:70px 7vw 60px}
-.co h2{font-family:var(--script);font-weight:400;font-size:3rem;color:var(--rose);line-height:1.2}
-.co p.sub{font-family:var(--serif);font-size:1.2rem;margin-bottom:20px}
-.co label{display:block;margin:16px 0 6px;font-size:.95rem}
-.co input,.co select,.co textarea{width:100%;font:inherit;font-size:1rem;color:var(--plum);padding:13px 16px;border:1px solid #E7B5C8;border-radius:16px;background:rgba(255,255,255,.9)}
-.co textarea{min-height:84px;resize:vertical}
-.co .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.co .hint{font-size:.85rem;opacity:.75;margin-top:4px}
-.box{background:rgba(255,255,255,.75);border-radius:22px;padding:18px 20px;margin:28px 0 20px}
-.box h4{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:6px}
-.err{color:#B0264F;font-size:.9rem;margin-top:6px;min-height:1.2em}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Left & Right Silk Drapes */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51.5%;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.32), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 25%, rgba(145, 50, 92, 0.18) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #E392B2 0px,
+      #F6C8D9 16px,
+      #FCE4EE 26px,
+      #E89AB8 40px,
+      #D67EA1 54px
+    );
+  box-shadow: inset 0 -18px 30px rgba(120, 35, 72, 0.18);
+  transition: transform 1.65s cubic-bezier(0.25, 0.9, 0.25, 1),
+              border-radius 1.65s cubic-bezier(0.25, 0.9, 0.25, 1);
+  will-change: transform;
+}
+
+/* Gold Bullion Fringe & Pearl Trim */
+.curtain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background:
+    radial-gradient(circle at 50% 2px, #FFF8E7 0 2px, transparent 2.5px) 0 0 / 10px 6px repeat-x,
+    repeating-linear-gradient(90deg, var(--gold) 0 2px, var(--gold-light) 2px 4px, transparent 4px 7px) 0 5px / 100% 9px no-repeat;
+}
+
+.curtain.l {
+  left: 0;
+  transform-origin: top left;
+  border-right: 1px solid rgba(255, 240, 245, 0.6);
+}
+.curtain.r {
+  right: 0;
+  transform-origin: top right;
+  border-left: 1px solid rgba(255, 240, 245, 0.6);
+}
+
+/* Swept-back gathered curtain state when opened */
+#intro.opened .curtain.l {
+  transform: translateX(-82%) skewX(-4deg) scaleX(0.32);
+  border-bottom-right-radius: 120px 60%;
+}
+#intro.opened .curtain.r {
+  transform: translateX(82%) skewX(4deg) scaleX(0.32);
+  border-bottom-left-radius: 120px 60%;
+}
+
+/* Scalloped Top Valance with Gold & Pearls */
+.valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 4;
+  background: linear-gradient(180deg, #F5B5CD 0%, #E693B4 100%);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 6px 20px rgba(130, 40, 80, 0.16);
+}
+.valance::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  background:
+    radial-gradient(circle at 50% 0, #E693B4 0 16px, var(--gold-light) 16.5px 18px, transparent 18.5px) 0 0 / 36px 20px repeat-x;
+}
+
+/* Center Emblem on Closed Curtain */
+.emblem {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#intro.opened .emblem {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+.emblem img {
+  height: clamp(130px, 28vh, 230px);
+  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.85)) drop-shadow(0 10px 26px rgba(145, 45, 90, 0.35));
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+.emblem .script {
+  font-size: clamp(2.8rem, 8vw, 3.8rem);
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(145, 40, 90, 0.55);
+  margin-top: 8px;
+}
+.tap-pill {
+  margin-top: 16px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: rgba(255, 250, 247, 0.92);
+  border: 1px solid var(--gold);
+  color: var(--plum);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(145, 40, 90, 0.22);
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(145, 40, 90, 0.22); }
+  50% { transform: scale(1.04); box-shadow: 0 8px 26px rgba(201, 164, 106, 0.45); }
+}
+
+/* ABOUT & FOOTER */
+.about {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 84px 7vw 56px;
+  text-align: center;
+}
+.about h2 { font-size: 2.9rem; line-height: 1.15; margin-bottom: 14px; }
+.about p { font-family: var(--serif); font-size: 1.32rem; color: var(--plum); }
+footer {
+  text-align: center;
+  padding: 52px 7vw 46px;
+  background: linear-gradient(transparent, var(--blush));
+}
+footer .script { font-size: 2.5rem; }
+footer p { margin: 6px 0 20px; font-family: var(--serif); font-size: 1.15rem; }
+
+/* TOP BAG BUTTON */
+.bag {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(201, 164, 106, 0.4);
+  box-shadow: 0 6px 20px rgba(150, 40, 95, 0.18);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.2s;
+}
+.bag:hover { transform: scale(1.05); }
+body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
+.bag b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--rose);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+}
+.bag b:empty { display: none; }
+
+/* =========================================
+   2. LUXURY EMBOSSED NOTEBOOK / JOURNAL
+   ========================================= */
+#journal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 25%, #FFF7FA 0%, #F7CEDD 65%, #EBB4C9 100%);
+}
+#journal.show { display: grid; }
+
+.close {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(201, 164, 106, 0.4);
+  box-shadow: 0 4px 14px rgba(150, 40, 95, 0.15);
+  font-size: 1.4rem;
+  line-height: 1;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s;
+}
+.close:hover { transform: scale(1.06); }
+
+/* Book Container */
+.book-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book {
+  position: relative;
+  width: min(82vw, 375px);
+  aspect-ratio: 3 / 4.25;
+  perspective: 1800px;
+}
+
+/* Layered page edge thickness effect on the right */
+.book::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -7px;
+  width: 12px;
+  border-radius: 0 14px 14px 0;
+  background: repeating-linear-gradient(90deg, #FFFDFB 0 2px, #EAD8D0 2px 3px);
+  box-shadow: 4px 10px 24px rgba(110, 35, 70, 0.22);
+  z-index: 0;
+}
+
+/* Silk Ribbon Bookmark hanging from bottom */
+.ribbon-tail {
+  position: absolute;
+  bottom: -26px;
+  left: 26px;
+  width: 14px;
+  height: 34px;
+  background: linear-gradient(90deg, #E89AB8, #F7C7D8, #DF89AC);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 4px 8px rgba(130, 40, 80, 0.2);
+  z-index: 0;
+}
+
+/* Rose-Gold Pen tucked in loop on the right */
+.diary-pen {
+  position: absolute;
+  right: -18px;
+  top: 14%;
+  bottom: 14%;
+  width: 13px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #F4C4D5 0%, #FFE6EF 45%, #D98DA9 100%);
+  box-shadow: 3px 6px 14px rgba(120, 40, 75, 0.25);
+  z-index: 2;
+  transition: opacity 0.5s ease;
+}
+.diary-pen::before {
+  /* Rose bud finial */
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -2px;
+  width: 17px;
+  height: 16px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 35% 35%, #FFE8F0, #E38FB0);
+  border-bottom: 3px solid var(--gold);
+}
+.diary-pen::after {
+  /* Gold clip */
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: -2px;
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+}
+.book.is-open .diary-pen { opacity: 0; pointer-events: none; }
+
+/* LUXE BLUSH LEATHER COVER */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 8px 22px 22px 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  /* Soft pebbled pink leather texture */
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 55%),
+    linear-gradient(145deg, #F5B8CE 0%, #ECA0BC 55%, #DF89AA 100%);
+  box-shadow:
+    inset 12px 0 18px rgba(155, 55, 95, 0.22), /* Spine crease */
+    inset -2px 0 4px rgba(255, 255, 255, 0.45),
+    0 24px 48px rgba(120, 35, 72, 0.32);
+  transform-origin: left center;
+  transition: transform 1.25s cubic-bezier(0.64, 0.04, 0.22, 1), opacity 0.45s ease 0.85s;
+}
+
+/* Stitched Leather Perimeter + Gold Filigree Frame */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 4px 16px 16px 4px;
+  border: 1.5px dashed rgba(255, 245, 248, 0.65);
+  pointer-events: none;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 3px 12px 12px 3px;
+  border: 1px solid rgba(201, 164, 106, 0.85);
+  box-shadow: inset 0 0 0 3px rgba(255, 246, 230, 0.15);
+  pointer-events: none;
+}
+
+.cover.open {
+  transform: rotateY(-172deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-top {
+  margin-top: 14px;
+  z-index: 2;
+}
+.cover-crest {
+  width: 64px;
+  height: 22px;
+  margin: 0 auto 4px;
+  opacity: 0.95;
+}
+.cover .script {
+  color: #FFF9EC;
+  font-size: clamp(2.4rem, 7vw, 2.9rem);
+  line-height: 1.05;
+  text-shadow: 0 1px 0 var(--gold-dark), 0 3px 12px rgba(155, 116, 56, 0.45);
+}
+.cover-motto {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #FFF6E6;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  text-shadow: 0 1px 2px rgba(140, 50, 85, 0.35);
+}
+
+/* Leather Clasp Strap & 3D Gold Heart Padlock */
+.clasp-assembly {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  margin: 6px 0;
+}
+.leather-strap {
+  position: absolute;
+  right: -24px;
+  width: 54%;
+  height: 36px;
+  border-radius: 18px 4px 4px 18px;
+  background: linear-gradient(180deg, #F6BDD2, #E493B2);
+  border: 1px solid rgba(255, 245, 248, 0.6);
+  box-shadow: -4px 6px 14px rgba(130, 40, 80, 0.25);
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+/* Gold keeper bar on strap */
+.leather-strap::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  width: 8px;
+  height: 42px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.cover.unlocking .leather-strap {
+  transform: translateX(36px);
+}
+
+.lock {
+  position: relative;
+  width: 86px;
+  height: 82px;
+  z-index: 4;
+  filter: drop-shadow(0 8px 14px rgba(125, 65, 30, 0.38));
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lock:hover { transform: scale(1.07) rotate(-3deg); }
+.cover.unlocking .lock { transform: scale(1.1) rotate(8deg); }
+
+.cover-bottom {
+  margin-bottom: 10px;
+  z-index: 2;
+}
+.cover small {
+  display: inline-block;
+  color: #FFF9EC;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-shadow: 0 1px 4px rgba(135, 45, 80, 0.45);
+}
+
+/* =========================================
+   3. INSIDE SCRAPBOOK PAGES
+   ========================================= */
+.leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 6px 20px 20px 6px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background-color: var(--paper);
+  transform-origin: left center;
+  box-shadow:
+    inset 14px 0 22px rgba(160, 85, 115, 0.12), /* Inner book spine shadow */
+    inset 0 0 0 1px rgba(201, 164, 106, 0.45),
+    0 20px 44px rgba(140, 40, 85, 0.2);
+  overflow: hidden;
+}
+
+/* Delicate vertical pink stripe paper from May scrapbook inspo */
+.s0 {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FFF9F6 0px,
+    #FFF9F6 14px,
+    #F9DCE6 14px,
+    #F9DCE6 18px
+  );
+}
+/* Blank luxury pages (Pages 2, 3, 4) */
+.s-blank {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7), transparent 80%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(201, 164, 106, 0.14) 27px 28px);
+}
+
+.leaf.out { animation: pageOut 0.34s cubic-bezier(0.4, 0, 0.8, 0.6) forwards; }
+.leaf.in { animation: pageIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes pageOut { to { transform: rotateY(-88deg); opacity: 0; } }
+@keyframes pageIn { from { transform: rotateY(75deg); opacity: 0; } }
+
+/* Page Header Tag */
+.page-tag {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--plum);
+  background: rgba(255, 252, 250, 0.92);
+  border: 1px solid rgba(201, 164, 106, 0.5);
+  padding: 2px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+/* Ornate Pink Filigree Photo Frame (clickable to inspect inside!) */
+.frame-card {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 4 / 4.7;
+  background: #fff;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid #F2B5CB;
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 5px rgba(201, 164, 106, 0.55),
+    0 12px 26px rgba(150, 40, 95, 0.18);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+}
+.frame-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 5px var(--gold),
+    0 16px 32px rgba(150, 40, 95, 0.26);
+}
+/* Washi tape accent on top */
+.frame-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  margin-left: -39px;
+  background: repeating-linear-gradient(45deg, rgba(248, 211, 224, 0.9), rgba(248, 211, 224, 0.9) 6px, rgba(255, 245, 248, 0.9) 6px, rgba(255, 245, 248, 0.9) 12px);
+  border-left: 1px dashed rgba(201, 84, 138, 0.25);
+  border-right: 1px dashed rgba(201, 84, 138, 0.25);
+  transform: rotate(-2deg);
+  z-index: 3;
+}
+
+.pic {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(165deg, #FFFDFB 0%, #FCE5EE 55%, #F5C3D6 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+.pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Delicate lace SVG illustration placeholder when no photo is uploaded yet */
+.lace-art {
+  width: 74%;
+  max-width: 150px;
+  opacity: 0.92;
+  margin-bottom: 6px;
+}
+.pic-hint {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--rose-deep);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.leaf-info {
+  background: rgba(255, 252, 250, 0.94);
+  border: 1px solid rgba(242, 181, 203, 0.6);
+  border-radius: 18px;
+  padding: 10px 18px 12px;
+  width: 92%;
+  box-shadow: 0 6px 18px rgba(150, 40, 95, 0.08);
+}
+.leaf .nm {
+  font-family: var(--script);
+  font-size: 2.35rem;
+  color: var(--rose);
+  line-height: 1;
+}
+.leaf .pr {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--plum);
+  margin: 2px 0 8px;
+}
+
+/* Blank Future Pages Styling */
+.blank-spread {
+  flex: 1;
+  width: 100%;
+  margin: 14px 0;
+  border-radius: 14px;
+  border: 1px dashed rgba(201, 164, 106, 0.55);
+  display: grid;
+  place-content: center;
+  padding: 20px;
+}
+.blank-spread span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(94, 42, 68, 0.45);
+}
+
+/* Page Navigation */
+.pnav {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  z-index: 35;
+}
+.pnav[hidden] { display: none; }
+.pnav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(201, 164, 106, 0.45);
+  box-shadow: 0 4px 14px rgba(150, 40, 95, 0.15);
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s, background 0.2s;
+}
+.pnav button:hover { background: #fff; transform: scale(1.06); }
+.pnav span {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  min-width: 54px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+/* =========================================
+   4. INTERACTIVE PRODUCT DETAIL SHEET
+   ========================================= */
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(94, 42, 68, 0.4);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+#scrim.show { opacity: 1; pointer-events: auto; }
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--cream);
+  border-radius: 28px 28px 0 0;
+  padding: 24px 7vw max(28px, env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 40px rgba(94, 42, 68, 0.22);
+  transform: translateY(105%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.25, 1);
+  max-width: 540px;
+  margin: 0 auto;
+}
+.sheet.show { transform: translateY(0); }
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #E5C1CE;
+  margin: 0 auto 16px;
+}
+.sheet h3 {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 2.7rem;
+  color: var(--rose);
+  line-height: 1.05;
+}
+.sheet .pr {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--plum);
+  margin: 4px 0 14px;
+}
+
+/* Interactive Multi-View Gallery Inside Product Sheet */
+.gallery-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.3;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #fff, #FCE5EE);
+  border: 1px solid #F1C4D5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+.gallery-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-placeholder {
+  text-align: center;
+  padding: 20px;
+}
+.gallery-placeholder .view-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #F1C4D5;
+  margin-bottom: 8px;
+}
+.gallery-placeholder p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--plum);
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.thumb {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1.5px solid #EBC4D3;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--plum);
+  text-align: center;
+  transition: all 0.2s;
+}
+.thumb.on {
+  border-color: var(--rose);
+  background: #FFF2F7;
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.section-lbl {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--plum);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.section-lbl span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--rose); }
+
+/* Color Swatches (inspired by Nazra screenshot) */
+.swatches {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 1.5px solid #E5C1CE;
+  background: #fff;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.swatch.on {
+  border-color: var(--plum);
+  transform: scale(1.08);
+}
+.swatch i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.desc-box {
+  border-top: 1px solid #F0D4DF;
+  padding-top: 14px;
+  margin-top: 16px;
+  font-size: 0.94rem;
+}
+.desc-box ul {
+  padding-left: 18px;
+  margin-top: 6px;
+}
+.desc-box li { margin-bottom: 4px; }
+
+/* Cart Rows */
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #F1D3DE;
+}
+.row .info { flex: 1; }
+.row .info b { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+.qty { display: flex; align-items: center; gap: 10px; }
+.qty button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #E7B5C8;
+  background: #fff;
+}
+.sum { display: flex; justify-content: space-between; padding: 8px 0; }
+.note {
+  background: var(--blush);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+  font-size: 0.92rem;
+}
+.empty {
+  text-align: center;
+  padding: 28px 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  top: max(14px, env(safe-area-inset-top));
+  transform: translate(-50%, -150%);
+  z-index: 70;
+  background: #fff;
+  border: 1px solid rgba(201, 164, 106, 0.45);
+  border-radius: 999px;
+  padding: 8px 10px 8px 20px;
+  box-shadow: 0 10px 30px rgba(150, 40, 95, 0.24);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+}
+#toast.show { transform: translate(-50%, 0); }
+
+/* =========================================
+   5. CHECKOUT
+   ========================================= */
+#checkout {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  display: none;
+  background: linear-gradient(180deg, #FFF7FA, #F9D6E3);
+}
+#checkout.show { display: block; }
+.co { max-width: 540px; margin: 0 auto; padding: 74px 7vw 60px; }
+.co h2 { font-family: var(--script); font-weight: 400; font-size: 3rem; color: var(--rose); line-height: 1.15; }
+.co p.sub { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 18px; }
+.co label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.co input, .co select, .co textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--plum);
+  padding: 13px 16px;
+  border: 1px solid #E5B6C8;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+}
+.co textarea { min-height: 82px; resize: vertical; }
+.co .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.co .hint { font-size: 0.84rem; opacity: 0.75; margin-top: 4px; }
+.box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(201, 164, 106, 0.4);
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin: 26px 0 20px;
+}
+.box h4 {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.err { color: #B0264F; font-size: 0.9rem; margin-top: 6px; min-height: 1.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
 
-<button class="bag" id="bagBtn" aria-label="Open cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9548A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagCount"></b></button>
+<button class="bag" id="bagBtn" aria-label="Open cart">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9548A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+  </svg>
+  <b id="bagCount"></b>
+</button>
 
+<!-- INTRO STAGE WITH CLICK-TO-OPEN CURTAINS -->
 <div id="intro">
-  <div class="stage" id="stage">
-    <div class="hero">
-      <img src="logo.png" alt="">
-      <h1 class="script">Angel</h1>
-      <div class="wears">WEARS</div>
-      <p class="tag">You’re already an angel. Dress like it.</p>
-      <button class="btn" id="shopBtn">Shop now</button>
+  <div class="hero">
+    <img src="logo.png" alt="" onerror="this.style.display='none'">
+    <h1 class="script">Angel</h1>
+    <div class="wears">WEARS</div>
+    <p class="tag">You’re already an angel. Dress like it.</p>
+    <button class="btn" id="shopBtn">Open the diary</button>
+  </div>
+
+  <div class="curtain l"></div>
+  <div class="curtain r"></div>
+  <div class="valance"></div>
+
+  <div class="curtain-trigger" id="curtainTrigger" role="button" tabindex="0" aria-label="Click to open curtains">
+    <div class="emblem">
+      <img src="logo.png" alt="Angel Wears" onerror="this.style.display='none'">
+      <div class="script">Angel Wears</div>
+      <div class="tap-pill">Tap to open</div>
     </div>
-    <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
-    <div class="emblem"><img src="logo.png" alt="Angel Wears"><div class="script">Angel Wears</div><small>SCROLL TO OPEN</small></div>
   </div>
 </div>
 
@@ -154,21 +1111,65 @@ body.ready .bag,body.noscroll .bag{opacity:1;pointer-events:auto}
   <a class="btn" href="https://www.instagram.com/angels.essential/" target="_blank" rel="noopener">@angels.essential</a>
 </footer>
 
-<!-- JOURNAL -->
+<!-- LUXURY JOURNAL -->
 <div id="journal" aria-label="Shop journal">
   <button class="close" id="jClose" aria-label="Close">×</button>
-  <div class="book">
-    <div class="leaf s0" id="leaf"></div>
-    <div class="cover" id="cover">
-      <div class="script">Angel Wears</div>
-      <button class="lock" id="lockBtn" aria-label="Unlock the journal">
-        <svg viewBox="0 0 24 22"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D59B"/><stop offset="1" stop-color="#B98B45"/></linearGradient></defs>
-        <path d="M12 21C-5 9 3-3 12 5c9-8 17 4 0 16z" fill="url(#gg)" stroke="#fff6e6" stroke-width=".5"/><circle cx="12" cy="9" r="1.6" fill="#8a5f2a"/><path d="M11.3 10h1.4l.5 4h-2.4z" fill="#8a5f2a"/></svg>
-      </button>
-      <small>TAP THE LOCK</small>
+
+  <div class="book-stage">
+    <div class="book" id="book">
+      <div class="ribbon-tail"></div>
+      <div class="diary-pen" aria-hidden="true"></div>
+
+      <!-- Inside Page -->
+      <div class="leaf s0" id="leaf"></div>
+
+      <!-- Embossed Leather Cover -->
+      <div class="cover" id="cover">
+        <div class="cover-top">
+          <!-- Gold Floral Flourish SVG -->
+          <svg class="cover-crest" viewBox="0 0 120 36" fill="none">
+            <path d="M60 6C52 6 48 16 36 16C24 16 18 10 10 14M60 6C68 6 72 16 84 16C96 16 102 10 110 14" stroke="#F3DFB3" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="60" cy="18" r="3" fill="#F3DFB3"/>
+            <path d="M44 24C50 28 70 28 76 24" stroke="#F3DFB3" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <div class="script">Angel Wears</div>
+          <div class="cover-motto">Chapter I · The Collection</div>
+        </div>
+
+        <div class="clasp-assembly">
+          <div class="leather-strap"></div>
+          <button class="lock" id="lockBtn" aria-label="Unlock the diary">
+            <svg viewBox="0 0 64 60">
+              <defs>
+                <linearGradient id="goldHeart" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF2CC"/>
+                  <stop offset="45%" stop-color="#DFBA74"/>
+                  <stop offset="100%" stop-color="#9C7133"/>
+                </linearGradient>
+              </defs>
+              <!-- Shackle -->
+              <path d="M22 22V14a10 10 0 0 1 20 0v8" fill="none" stroke="url(#goldHeart)" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Heart Body -->
+              <path d="M32 56C10 40 8 20 20 15c6-2.5 10 2 12 6 2-4 6-8.5 12-6 12 5 10 25-12 41z" fill="url(#goldHeart)" stroke="#FFF8E6" stroke-width="1"/>
+              <!-- Keyhole -->
+              <circle cx="32" cy="30" r="2.8" fill="#6E4B1F"/>
+              <path d="M30.6 32h2.8l1 7h-4.8z" fill="#6E4B1F"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="cover-bottom">
+          <small>TAP THE HEART LOCK</small>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="pnav" id="pnav" hidden><button id="prev" aria-label="Previous page">‹</button><span id="pcount"></span><button id="next" aria-label="Next page">›</button></div>
+
+  <div class="pnav" id="pnav" hidden>
+    <button id="prev" aria-label="Previous page">‹</button>
+    <span id="pcount"></span>
+    <button id="next" aria-label="Next page">›</button>
+  </div>
 </div>
 
 <div id="scrim"></div>
@@ -181,21 +1182,27 @@ body.ready .bag,body.noscroll .bag{opacity:1;pointer-events:auto}
   <button class="close" id="coClose" aria-label="Back">‹</button>
   <form class="co" id="coForm" novalidate>
     <h2>Delivery details</h2>
-    <p class="sub">Cash on delivery. You pay when your order arrives.</p>
+    <p class="sub">Cash on delivery — pay when your order arrives.</p>
     <label for="fn">Full name *</label><input id="fn" required autocomplete="name">
     <label for="ph">Phone number *</label><input id="ph" inputmode="tel" required autocomplete="tel" placeholder="01012345678">
-    <div class="hint">Egyptian mobile number</div>
+    <div class="hint">Egyptian mobile, e.g. 01012345678</div>
     <label for="gov">Governorate *</label><select id="gov" required></select>
     <div id="areaWrap" hidden><label for="area">Area in Cairo *</label><select id="area"></select></div>
-    <div id="cityWrap"><label for="city">City or area *</label><input id="city"></div>
+    <div id="cityWrap"><label for="city">City *</label><input id="city"></div>
     <label for="st">Street *</label><input id="st" required>
-    <div class="two"><div><label for="bd">Building</label><input id="bd"></div><div><label for="fl">Floor</label><input id="fl"></div></div>
+    <div class="two">
+      <div><label for="bd">Building</label><input id="bd"></div>
+      <div><label for="fl">Floor</label><input id="fl"></div>
+    </div>
     <label for="ap">Apartment</label><input id="ap">
     <label for="lm">Address details (landmarks, etc.)</label><textarea id="lm"></textarea>
     <label for="nt">Notes (optional)</label><textarea id="nt"></textarea>
-    <div class="box"><h4>Order summary</h4><div id="coItems"></div>
+    <div class="box">
+      <h4>Order summary</h4>
+      <div id="coItems"></div>
       <div class="sum"><span>Delivery fee</span><span>Confirmed on WhatsApp</span></div>
-      <div class="sum"><b>Subtotal</b><b id="coTotal"></b></div></div>
+      <div class="sum"><b>Subtotal</b><b id="coTotal"></b></div>
+    </div>
     <div class="err" id="err"></div>
     <button class="btn full" type="submit">Place order on WhatsApp</button>
   </form>
@@ -203,80 +1210,362 @@ body.ready .bag,body.noscroll .bag{opacity:1;pointer-events:auto}
 
 <script>
 /* ---- EDIT THESE ---- */
-const WA = "20XXXXXXXXXX"; // your WhatsApp number with country code, no + or spaces
-const P = [ // price 0 shows "Price soon". Add photo: img:"images/lace.jpg"
-  {name:"Lace set",price:0,sizes:["S","M","L"],img:""},
-  {name:"Halo tee",price:0,sizes:["S","M","L"],img:""},
-  {name:"Satin skirt",price:0,sizes:["S","M","L"],img:""},
-  {name:"Pearl hair clips",price:0,sizes:["One size"],img:""}
+const WA = "20XXXXXXXXXX"; // Your WhatsApp number with country code, no + or spaces
+
+// Page 1 is your Lace Hijab. Pages 2–4 stay cleanly blank until you add future drops.
+const PAGES = [
+  {
+    type: "product",
+    name: "Lace hijab",
+    price: 0, // Set your price in EGP (e.g. 350). 0 displays "Price soon"
+    img: "", // Main cover image path, e.g. "images/lace-hijab-main.jpg"
+    views: [
+      { label: "Full Drape", img: "", caption: "Soft, lightweight flow with delicate floral lace trim along the edges." },
+      { label: "Lace Detail", img: "", caption: "Intricate scalloped Chantilly-style lace border crafted for an angelic frame." },
+      { label: "Fabric Texture", img: "", caption: "Breathable, non-slip sheer-matte weave that drapes effortlessly." }
+    ],
+    colors: [
+      { name: "Ivory Pearl", hex: "#FAF5EE" },
+      { name: "Blush Pink", hex: "#F5C6D6" },
+      { name: "Champagne", hex: "#EAD7C3" }
+    ],
+    description: "Our signature Angel Wears lace hijab—designed with a featherlight, breathable drape and finished with romantic scalloped lace trim.",
+    highlights: [
+      "Generous full-coverage wrap dimensions (200 × 75 cm)",
+      "Soft, non-slip texture that stays effortlessly in place",
+      "Delicate floral lace edging"
+    ]
+  },
+  { type: "blank" },
+  { type: "blank" },
+  { type: "blank" }
 ];
-const GOV=["Cairo","Giza","Alexandria","Qalyubia","Port Said","Suez","Luxor","Aswan","Asyut","Beheira","Beni Suef","Dakahlia","Damietta","Fayoum","Gharbia","Ismailia","Kafr El Sheikh","Matrouh","Minya","Monufia","New Valley","North Sinai","Qena","Red Sea","Sharqia","Sohag","South Sinai"];
-const AREAS=["Nasr City","Heliopolis","Maadi","New Cairo","Madinaty","El Rehab","El Shorouk","Badr City","Zamalek","Downtown","Garden City","Mokattam","Abbasia","Zeitoun","El Nozha","Sheraton","Ain Shams","El Marg","Matareya","Shubra","Hadayek El Qobba","El Sayeda Zeinab","Manial","Dar El Salam","El Basatin","Helwan","15th of May","Other (write it in address details)"];
+
+const GOV = ["Cairo","Giza","Alexandria","Qalyubia","Port Said","Suez","Luxor","Aswan","Asyut","Beheira","Beni Suef","Dakahlia","Damietta","Fayoum","Gharbia","Ismailia","Kafr El Sheikh","Matrouh","Minya","Monufia","New Valley","North Sinai","Qena","Red Sea","Sharqia","Sohag","South Sinai"];
+const AREAS = ["Nasr City","Heliopolis","Maadi","New Cairo","Madinaty","El Rehab","El Shorouk","Badr City","Zamalek","Downtown","Garden City","Mokattam","Abbasia","Zeitoun","El Nozha","Sheraton","Ain Shams","El Marg","Matareya","Shubra","Hadayek El Qobba","El Sayeda Zeinab","Manial","Dar El Salam","El Basatin","Helwan","15th of May","Other (write it in address details)"];
 /* -------------------- */
-const $=s=>document.querySelector(s), money=n=>n?n+" EGP":"Price soon";
-let cart=[], idx=0, busy=false, cur=0, size="";
 
-/* intro scroll */
-const intro=$("#intro"), stage=$("#stage");
-function prog(){const r=intro.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,scrollY/r));stage.style.setProperty("--p",p);document.body.classList.toggle("ready",p>.7)}
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){intro.style.height="100vh";stage.style.setProperty("--p",1);document.body.classList.add("ready")}
-else{addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);prog()}
+const $ = s => document.querySelector(s);
+const money = n => n ? n + " EGP" : "Price soon";
+let cart = [], idx = 0, busy = false, cur = 0, selectedColor = "", activeView = 0;
 
-/* sheets */
-function openSheet(el){closeSheets();el.classList.add("show");$("#scrim").classList.add("show")}
-function closeSheets(){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show"));$("#scrim").classList.remove("show")}
-$("#scrim").onclick=closeSheets;
+/* 1. CLICK-TO-OPEN CURTAINS */
+const intro = $("#intro"), curtainTrigger = $("#curtainTrigger");
+function openCurtains() {
+  if (intro.classList.contains("opened")) return;
+  intro.classList.add("opened");
+  document.body.classList.add("ready");
+}
+curtainTrigger.addEventListener("click", openCurtains);
+curtainTrigger.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCurtains(); }
+});
 
-/* journal */
-const leaf=$("#leaf");
-function page(anim){const p=P[idx];leaf.className="leaf s"+(idx%4)+(anim?" in":"");
- leaf.innerHTML=`<div class="pic-wrap" style="width:100%;display:flex;justify-content:center"><div class="pic">${p.img?`<img src="${p.img}" alt="${p.name}">`:"Your photo"}</div></div><div class="nm">${p.name}</div><div class="pr">${money(p.price)}</div><button class="btn sm" data-i="${idx}">View</button>`;
- $("#pcount").textContent=(idx+1)+" / "+P.length}
-function turn(d){if(busy)return;busy=true;leaf.classList.add("out");setTimeout(()=>{idx=(idx+d+P.length)%P.length;page(true);busy=false},330)}
-function openJournal(){$("#cover").classList.remove("open");$("#pnav").hidden=true;idx=0;page(false);$("#journal").classList.add("show");document.body.classList.add("noscroll")}
-function closeJournal(){$("#journal").classList.remove("show");document.body.classList.remove("noscroll");closeSheets()}
-$("#shopBtn").onclick=openJournal;$("#jClose").onclick=closeJournal;
-$("#lockBtn").onclick=()=>{$("#cover").classList.add("open");setTimeout(()=>$("#pnav").hidden=false,900)};
-$("#prev").onclick=()=>turn(-1);$("#next").onclick=()=>turn(1);
-leaf.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)product(+b.dataset.i)});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheets()}});
+/* 2. SHEETS */
+function openSheet(el) {
+  closeSheets();
+  el.classList.add("show");
+  $("#scrim").classList.add("show");
+}
+function closeSheets() {
+  document.querySelectorAll(".sheet").forEach(s => s.classList.remove("show"));
+  $("#scrim").classList.remove("show");
+}
+$("#scrim").onclick = closeSheets;
 
-/* product sheet */
-function product(i){cur=i;const p=P[i];size=p.sizes[0];
- $("#pSheet").innerHTML=`<h3>${p.name}</h3><div class="pr">${money(p.price)}</div><div>Size</div><div class="chips">${p.sizes.map((s,k)=>`<button class="chip${k?"":" on"}" data-s="${s}">${s}</button>`).join("")}</div><button class="btn full" id="addBtn">Add to cart</button><p class="note" style="margin-top:14px">Cash on delivery. Orders usually arrive within 24 to 48 hours.</p>`;
- openSheet($("#pSheet"))}
-$("#pSheet").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){size=c.dataset.s;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c))}
- if(e.target.id==="addBtn"){const f=cart.find(x=>x.i===cur&&x.s===size);f?f.q++:cart.push({i:cur,s:size,q:1});count();closeSheets();toast()}});
+/* 3. JOURNAL & PAGES */
+const leaf = $("#leaf"), book = $("#book"), cover = $("#cover");
 
-/* cart */
-const total=()=>cart.reduce((a,x)=>a+P[x.i].price*x.q,0);
-function count(){const n=cart.reduce((a,x)=>a+x.q,0);$("#bagCount").textContent=n||""}
-let tt;function toast(){const t=$("#toast");t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)}
-function cartView(){const c=$("#cSheet");
- c.innerHTML=`<h3>Your cart</h3>`+(cart.length?cart.map((x,k)=>`<div class="row"><div class="info"><b>${P[x.i].name}</b><div>${x.s} · ${money(P[x.i].price)}</div></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${x.q}</span><button data-k="${k}" data-d="1" aria-label="More">+</button></div></div>`).join("")+
- `<div class="sum" style="margin-top:10px"><span>Subtotal</span><b>${money(total())}</b></div><div class="sum"><span>Delivery</span><span>Confirmed on WhatsApp</span></div><div class="note"><b>Cash on delivery.</b> You pay in cash when your order arrives.<br>Orders usually arrive within 24 to 48 hours.</div><button class="btn full" id="goCo">Checkout</button>`:`<div class="empty">Your cart is empty</div>`);
- openSheet(c)}
-$("#bagBtn").onclick=cartView;$("#toastBtn").onclick=()=>{$("#toast").classList.remove("show");cartView()};
-$("#cSheet").addEventListener("click",e=>{const b=e.target.closest("[data-k]");
- if(b){const x=cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.k,1);count();cartView()}
- if(e.target.id==="goCo"){closeSheets();openCheckout()}});
+const lacePlaceholderSVG = `
+  <svg class="lace-art" viewBox="0 0 160 120" fill="none">
+    <path d="M35 95C35 55 55 25 80 25C105 25 125 55 125 95" stroke="#C9548A" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <path d="M45 95C45 62 60 36 80 36C100 36 115 62 115 95" stroke="#C9A46A" stroke-width="1.2"/>
+    <circle cx="80" cy="58" r="10" stroke="#C9548A" stroke-width="1.2"/>
+    <circle cx="80" cy="58" r="3" fill="#C9A46A"/>
+    <path d="M62 76C68 70 92 70 98 76" stroke="#C9548A" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>`;
 
-/* checkout */
-$("#gov").innerHTML=`<option value="">Select your governorate</option>`+GOV.map(g=>`<option>${g}</option>`).join("");
-$("#area").innerHTML=`<option value="">Select your area</option>`+AREAS.map(a=>`<option>${a}</option>`).join("");
-$("#gov").onchange=e=>{const c=e.target.value==="Cairo";$("#areaWrap").hidden=!c;$("#cityWrap").hidden=c};
-function openCheckout(){$("#coItems").innerHTML=cart.map(x=>`<div class="sum"><span>${P[x.i].name} (${x.s}) × ${x.q}</span><span>${money(P[x.i].price*x.q)}</span></div>`).join("");
- $("#coTotal").textContent=money(total());$("#checkout").classList.add("show");$("#checkout").scrollTop=0;document.body.classList.add("noscroll")}
-$("#coClose").onclick=()=>{$("#checkout").classList.remove("show");if(!$("#journal").classList.contains("show"))document.body.classList.remove("noscroll")};
-$("#coForm").onsubmit=e=>{e.preventDefault();const v=id=>$("#"+id).value.trim(),cairo=v("gov")==="Cairo",err=$("#err");
- if(!cart.length){err.textContent="Your cart is empty.";return}
- if(!v("fn")||!v("ph")||!v("gov")||!v("st")||(cairo?!v("area"):!v("city"))){err.textContent="Please fill the fields marked with *.";return}
- if(!/^01[0125]\d{8}$/.test(v("ph").replace(/[\s-]/g,""))){err.textContent="Enter a valid Egyptian mobile number, like 01012345678.";return}
- err.textContent="";
- const L=["New order, Angel Wears","",...cart.map(x=>`- ${P[x.i].name} (${x.s}) x${x.q}`),"",`Subtotal: ${money(total())}`,"Payment: cash on delivery","",
- `Name: ${v("fn")}`,`Phone: ${v("ph")}`,`Governorate: ${v("gov")}`,`${cairo?"Area":"City"}: ${cairo?v("area"):v("city")}`,`Street: ${v("st")}`,
- v("bd")&&`Building: ${v("bd")}`,v("fl")&&`Floor: ${v("fl")}`,v("ap")&&`Apartment: ${v("ap")}`,v("lm")&&`Details: ${v("lm")}`,v("nt")&&`Notes: ${v("nt")}`].filter(x=>x!==""&&x!==false||x==="");
- location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n"))};
+function renderPage(anim) {
+  const item = PAGES[idx];
+  $("#pcount").textContent = (idx + 1) + " / " + PAGES.length;
+
+  if (item.type === "product") {
+    leaf.className = "leaf s0" + (anim ? " in" : "");
+    leaf.innerHTML = `
+      <div class="page-tag">Page 01 · Signature Piece</div>
+      <div class="frame-card" data-inspect="${idx}" role="button" tabindex="0" aria-label="Inspect ${item.name}">
+        <div class="pic">
+          ${item.img ? `<img src="${item.img}" alt="${item.name}">` : `${lacePlaceholderSVG}<span class="pic-hint">Tap to look inside</span>`}
+        </div>
+      </div>
+      <div class="leaf-info">
+        <div class="nm">${item.name}</div>
+        <div class="pr">${money(item.price)}</div>
+        <button class="btn sm" data-inspect="${idx}">See inside</button>
+      </div>`;
+  } else {
+    leaf.className = "leaf s-blank" + (anim ? " in" : "");
+    leaf.innerHTML = `
+      <div class="page-tag">Page 0${idx + 1}</div>
+      <div class="blank-spread">
+        <span>Reserved for future pieces…</span>
+      </div>
+      <div style="height:10px"></div>`;
+  }
+}
+
+function turn(d) {
+  if (busy) return;
+  busy = true;
+  leaf.classList.add("out");
+  setTimeout(() => {
+    idx = (idx + d + PAGES.length) % PAGES.length;
+    renderPage(true);
+    busy = false;
+  }, 320);
+}
+
+function openJournal() {
+  cover.classList.remove("open", "unlocking");
+  book.classList.remove("is-open");
+  $("#pnav").hidden = true;
+  idx = 0;
+  renderPage(false);
+  $("#journal").classList.add("show");
+  document.body.classList.add("noscroll");
+}
+
+function closeJournal() {
+  $("#journal").classList.remove("show");
+  document.body.classList.remove("noscroll");
+  closeSheets();
+}
+
+$("#shopBtn").onclick = openJournal;
+$("#jClose").onclick = closeJournal;
+
+$("#lockBtn").onclick = () => {
+  cover.classList.add("unlocking");
+  setTimeout(() => {
+    cover.classList.add("open");
+    book.classList.add("is-open");
+  }, 260);
+  setTimeout(() => {
+    $("#pnav").hidden = false;
+  }, 1050);
+};
+
+$("#prev").onclick = () => turn(-1);
+$("#next").onclick = () => turn(1);
+
+leaf.addEventListener("click", e => {
+  const trigger = e.target.closest("[data-inspect]");
+  if (trigger) openProduct(+trigger.dataset.inspect);
+});
+leaf.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    const trigger = e.target.closest("[data-inspect]");
+    if (trigger) { e.preventDefault(); openProduct(+trigger.dataset.inspect); }
+  }
+});
+
+addEventListener("keydown", e => {
+  if (e.key === "Escape") closeSheets();
+});
+
+/* 4. INTERACTIVE "SEE INSIDE" PRODUCT SHEET (NO SIZE SELECTOR) */
+function openProduct(i) {
+  cur = i;
+  const p = PAGES[i];
+  selectedColor = p.colors[0].name;
+  activeView = 0;
+  renderProductSheet();
+  openSheet($("#pSheet"));
+}
+
+function renderProductSheet() {
+  const p = PAGES[cur];
+  const v = p.views[activeView];
+
+  $("#pSheet").innerHTML = `
+    <div class="sheet-handle"></div>
+    <h3>${p.name}</h3>
+    <div class="pr">${money(p.price)}</div>
+
+    <div class="gallery-stage">
+      ${v.img
+        ? `<img src="${v.img}" alt="${p.name} - ${v.label}">`
+        : `<div class="gallery-placeholder">
+            <div class="view-badge">${v.label}</div>
+            <p>${v.caption}</p>
+           </div>`
+      }
+    </div>
+
+    <div class="thumbs">
+      ${p.views.map((vw, k) => `
+        <button class="thumb${k === activeView ? " on" : ""}" data-view="${k}">${vw.label}</button>
+      `).join("")}
+    </div>
+
+    <div class="section-lbl">Shade <span>${selectedColor}</span></div>
+    <div class="swatches">
+      ${p.colors.map(c => `
+        <button class="swatch${c.name === selectedColor ? " on" : ""}" data-color="${c.name}" aria-label="${c.name}" title="${c.name}">
+          <i style="background:${c.hex}"></i>
+        </button>
+      `).join("")}
+    </div>
+
+    <button class="btn full" id="addBtn">Add to cart</button>
+
+    <div class="desc-box">
+      <div class="section-lbl">Details</div>
+      <p>${p.description}</p>
+      <ul>
+        ${p.highlights.map(h => `<li>${h}</li>`).join("")}
+      </ul>
+    </div>
+
+    <p class="note"><b>Cash on delivery.</b> You will pay in cash when your order arrives.<br>Orders usually arrive within 24 to 48 hours.</p>
+  `;
+}
+
+$("#pSheet").addEventListener("click", e => {
+  const vwBtn = e.target.closest("[data-view]");
+  if (vwBtn) {
+    activeView = +vwBtn.dataset.view;
+    renderProductSheet();
+    return;
+  }
+  const swBtn = e.target.closest("[data-color]");
+  if (swBtn) {
+    selectedColor = swBtn.dataset.color;
+    renderProductSheet();
+    return;
+  }
+  if (e.target.id === "addBtn") {
+    const existing = cart.find(x => x.i === cur && x.c === selectedColor);
+    existing ? existing.q++ : cart.push({ i: cur, c: selectedColor, q: 1 });
+    updateCount();
+    closeSheets();
+    showToast();
+  }
+});
+
+/* 5. CART */
+const total = () => cart.reduce((a, x) => a + PAGES[x.i].price * x.q, 0);
+function updateCount() {
+  const n = cart.reduce((a, x) => a + x.q, 0);
+  $("#bagCount").textContent = n || "";
+}
+let tt;
+function showToast() {
+  const t = $("#toast");
+  t.classList.add("show");
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function cartView() {
+  const c = $("#cSheet");
+  c.innerHTML = `<div class="sheet-handle"></div><h3>Your cart</h3>` +
+    (cart.length
+      ? cart.map((x, k) => `
+          <div class="row">
+            <div class="info">
+              <b>${PAGES[x.i].name}</b>
+              <div>${x.c} · ${money(PAGES[x.i].price)}</div>
+            </div>
+            <div class="qty">
+              <button data-k="${k}" data-d="-1" aria-label="Less">−</button>
+              <span>${x.q}</span>
+              <button data-k="${k}" data-d="1" aria-label="More">+</button>
+            </div>
+          </div>`).join("") +
+        `<div class="sum" style="margin-top:12px"><span>Subtotal</span><b>${money(total())}</b></div>
+         <div class="sum"><span>Shipping</span><span>Confirmed on WhatsApp</span></div>
+         <div class="note"><b>Cash on delivery.</b> You will pay in cash when your order arrives.<br>Orders usually arrive within 24 to 48 hours.</div>
+         <button class="btn full" id="goCo">Checkout — ${money(total())}</button>`
+      : `<div class="empty">Your cart is empty</div>`);
+  openSheet(c);
+}
+
+$("#bagBtn").onclick = cartView;
+$("#toastBtn").onclick = () => { $("#toast").classList.remove("show"); cartView(); };
+
+$("#cSheet").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]");
+  if (b) {
+    const x = cart[+b.dataset.k];
+    x.q += +b.dataset.d;
+    if (x.q < 1) cart.splice(+b.dataset.k, 1);
+    updateCount();
+    cartView();
+  }
+  if (e.target.id === "goCo") {
+    closeSheets();
+    openCheckout();
+  }
+});
+
+/* 6. CHECKOUT */
+$("#gov").innerHTML = `<option value="">Select your governorate</option>` + GOV.map(g => `<option>${g}</option>`).join("");
+$("#area").innerHTML = `<option value="">Select your area</option>` + AREAS.map(a => `<option>${a}</option>`).join("");
+$("#gov").onchange = e => {
+  const isCairo = e.target.value === "Cairo";
+  $("#areaWrap").hidden = !isCairo;
+  $("#cityWrap").hidden = isCairo;
+};
+
+function openCheckout() {
+  $("#coItems").innerHTML = cart.map(x => `
+    <div class="sum">
+      <span>${PAGES[x.i].name} (${x.c}) × ${x.q}</span>
+      <span>${money(PAGES[x.i].price * x.q)}</span>
+    </div>`).join("");
+  $("#coTotal").textContent = money(total());
+  $("#checkout").classList.add("show");
+  $("#checkout").scrollTop = 0;
+  document.body.classList.add("noscroll");
+}
+
+$("#coClose").onclick = () => {
+  $("#checkout").classList.remove("show");
+  if (!$("#journal").classList.contains("show")) document.body.classList.remove("noscroll");
+};
+
+$("#coForm").onsubmit = e => {
+  e.preventDefault();
+  const v = id => $("#" + id).value.trim(), cairo = v("gov") === "Cairo", err = $("#err");
+  if (!cart.length) { err.textContent = "Your cart is empty."; return; }
+  if (!v("fn") || !v("ph") || !v("gov") || !v("st") || (cairo ? !v("area") : !v("city"))) {
+    err.textContent = "Please fill the fields marked with *.";
+    return;
+  }
+  if (!/^01[0125]\d{8}$/.test(v("ph").replace(/[\s-]/g, ""))) {
+    err.textContent = "Enter a valid Egyptian mobile number, like 01012345678.";
+    return;
+  }
+  err.textContent = "";
+  const L = [
+    "New order — Angel Wears", "",
+    ...cart.map(x => `- ${PAGES[x.i].name} (${x.c}) × ${x.q}`), "",
+    `Subtotal: ${money(total())}`,
+    "Payment: Cash on delivery", "",
+    `Name: ${v("fn")}`,
+    `Phone: ${v("ph")}`,
+    `Governorate: ${v("gov")}`,
+    `${cairo ? "Area" : "City"}: ${cairo ? v("area") : v("city")}`,
+    `Street: ${v("st")}`,
+    v("bd") && `Building: ${v("bd")}`,
+    v("fl") && `Floor: ${v("fl")}`,
+    v("ap") && `Apartment: ${v("ap")}`,
+    v("lm") && `Details: ${v("lm")}`,
+    v("nt") && `Notes: ${v("nt")}`
+  ].filter(x => x !== "" && x !== false || x === "");
+  location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(L.join("\n"));
+};
 </script>
 </body>
 </html>
