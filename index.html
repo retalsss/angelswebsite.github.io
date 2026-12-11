@@ -66,14 +66,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .script { font-family: var(--script); font-weight: 400; color: var(--rose); }
 
 /* =========================================
-   1. STAGE & CLICK-TO-OPEN CURTAINS
+   1. STAGE & DIARY-INSPIRED OPENING DOOR
    ========================================= */
 #intro {
   position: relative;
   height: 100vh;
   min-height: 600px;
   overflow: hidden;
-  background: repeating-linear-gradient(90deg, #FFF9F5 0 48px, #FCE3EC 48px 96px);
+  background:
+    radial-gradient(circle at 50% 25%, #FFF8FA 0%, #F9DCE6 65%, #F0BED1 100%);
 }
 
 .hero {
@@ -86,9 +87,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   text-align: center;
   padding: 76px 6vw 24px;
   opacity: 0;
-  transform: scale(0.95) translateY(10px);
-  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
-              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  transform: scale(0.96) translateY(10px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+              transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
   pointer-events: none;
 }
 #intro.opened .hero {
@@ -124,150 +125,156 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   margin: 22px 0 30px;
 }
 
-/* Interactive Curtain Wrapper */
-.curtain-trigger {
+/* Diary-Styled Opening Cover Wrapper */
+.opening-trigger {
   position: absolute;
   inset: 0;
   z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 24px;
   cursor: pointer;
-  transition: opacity 0.6s ease 0.9s, visibility 0.6s 0.9s;
+  perspective: 1800px;
+  transition: opacity 0.6s ease 0.85s, visibility 0.6s 0.85s;
 }
-#intro.opened .curtain-trigger {
+#intro.opened .opening-trigger {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-/* Left & Right Silk Drapes */
-.curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 51.5%;
-  z-index: 3;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.32), transparent 65%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 25%, rgba(145, 50, 92, 0.18) 100%),
-    repeating-linear-gradient(
-      90deg,
-      #E392B2 0px,
-      #F6C8D9 16px,
-      #FCE4EE 26px,
-      #E89AB8 40px,
-      #D67EA1 54px
-    );
-  box-shadow: inset 0 -18px 30px rgba(120, 35, 72, 0.18);
-  transition: transform 1.65s cubic-bezier(0.25, 0.9, 0.25, 1),
-              border-radius 1.65s cubic-bezier(0.25, 0.9, 0.25, 1);
-  will-change: transform;
-}
-
-/* Gold Bullion Fringe & Pearl Trim */
-.curtain::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 14px;
-  background:
-    radial-gradient(circle at 50% 2px, #FFF8E7 0 2px, transparent 2.5px) 0 0 / 10px 6px repeat-x,
-    repeating-linear-gradient(90deg, var(--gold) 0 2px, var(--gold-light) 2px 4px, transparent 4px 7px) 0 5px / 100% 9px no-repeat;
-}
-
-.curtain.l {
-  left: 0;
-  transform-origin: top left;
-  border-right: 1px solid rgba(255, 240, 245, 0.6);
-}
-.curtain.r {
-  right: 0;
-  transform-origin: top right;
-  border-left: 1px solid rgba(255, 240, 245, 0.6);
-}
-
-/* Swept-back gathered curtain state when opened */
-#intro.opened .curtain.l {
-  transform: translateX(-82%) skewX(-4deg) scaleX(0.32);
-  border-bottom-right-radius: 120px 60%;
-}
-#intro.opened .curtain.r {
-  transform: translateX(82%) skewX(4deg) scaleX(0.32);
-  border-bottom-left-radius: 120px 60%;
-}
-
-/* Scalloped Top Valance with Gold & Pearls */
-.valance {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 54px;
-  z-index: 4;
-  background: linear-gradient(180deg, #F5B5CD 0%, #E693B4 100%);
-  border-bottom: 2px solid var(--gold);
-  box-shadow: 0 6px 20px rgba(130, 40, 80, 0.16);
-}
-.valance::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 20px;
-  background:
-    radial-gradient(circle at 50% 0, #E693B4 0 16px, var(--gold-light) 16.5px 18px, transparent 18.5px) 0 0 / 36px 20px repeat-x;
-}
-
-/* Center Emblem on Closed Curtain */
-.emblem {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: grid;
-  place-content: center;
-  justify-items: center;
+/* Matches the journal's embossed leather cover + stitched & gold filigree frame */
+.opening-folio {
+  position: relative;
+  width: min(84vw, 390px);
+  aspect-ratio: 3 / 4.15;
+  border-radius: 10px 24px 24px 10px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   text-align: center;
-  padding: 20px;
-  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.36), transparent 55%),
+    linear-gradient(145deg, #F5B8CE 0%, #ECA0BC 55%, #DF89AA 100%);
+  box-shadow:
+    inset 12px 0 18px rgba(155, 55, 95, 0.22),
+    inset -2px 0 4px rgba(255, 255, 255, 0.45),
+    0 26px 52px rgba(120, 35, 72, 0.3);
+  transform-origin: left center;
+  transition: transform 1.25s cubic-bezier(0.64, 0.04, 0.22, 1), opacity 0.5s ease 0.75s;
 }
-#intro.opened .emblem {
-  opacity: 0;
-  transform: scale(1.06);
+.opening-folio::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 6px 18px 18px 6px;
+  border: 1.5px dashed rgba(255, 245, 248, 0.7);
   pointer-events: none;
 }
-.emblem img {
-  height: clamp(130px, 28vh, 230px);
-  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.85)) drop-shadow(0 10px 26px rgba(145, 45, 90, 0.35));
-  animation: floatSlow 3.6s ease-in-out infinite;
+.opening-folio::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 4px 14px 14px 4px;
+  border: 1px solid rgba(201, 164, 106, 0.88);
+  box-shadow: inset 0 0 0 3px rgba(255, 246, 230, 0.16);
+  pointer-events: none;
 }
-.emblem .script {
-  font-size: clamp(2.8rem, 8vw, 3.8rem);
-  color: #fff;
-  text-shadow: 0 2px 16px rgba(145, 40, 90, 0.55);
-  margin-top: 8px;
+#intro.opening .opening-folio,
+#intro.opened .opening-folio {
+  transform: rotateY(-165deg) translateX(-18px);
+  opacity: 0;
+}
+
+.opening-header {
+  margin-top: 10px;
+  z-index: 2;
+}
+.opening-header img {
+  height: clamp(64px, 11vh, 88px);
+  margin: 0 auto 4px;
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.75));
+}
+.opening-header .script {
+  color: #FFF9EC;
+  font-size: clamp(2.6rem, 8vw, 3.3rem);
+  line-height: 1;
+  text-shadow: 0 1px 0 var(--gold-dark), 0 3px 12px rgba(155, 116, 56, 0.45);
+}
+.opening-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: #FFF7EB;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+.opening-clasp {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.opening-strap {
+  position: absolute;
+  right: -24px;
+  width: 52%;
+  height: 34px;
+  border-radius: 17px 4px 4px 17px;
+  background: linear-gradient(180deg, #F6BDD2, #E493B2);
+  border: 1px solid rgba(255, 245, 248, 0.65);
+  box-shadow: -4px 6px 14px rgba(130, 40, 80, 0.22);
+  transition: transform 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.opening-strap::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  top: -3px;
+  width: 8px;
+  height: 40px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
+}
+#intro.opening .opening-strap,
+#intro.opened .opening-strap {
+  transform: translateX(34px);
+}
+
+.opening-seal {
+  width: 78px;
+  height: 74px;
+  z-index: 4;
+  filter: drop-shadow(0 8px 14px rgba(125, 65, 30, 0.35));
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.opening-footer {
+  margin-bottom: 8px;
+  z-index: 2;
 }
 .tap-pill {
-  margin-top: 16px;
+  display: inline-block;
   padding: 9px 22px;
   border-radius: 999px;
-  background: rgba(255, 250, 247, 0.92);
+  background: rgba(255, 250, 247, 0.94);
   border: 1px solid var(--gold);
   color: var(--plum);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  box-shadow: 0 6px 20px rgba(145, 40, 90, 0.22);
-  animation: pulseSoft 2.4s ease-in-out infinite;
+  box-shadow: 0 6px 20px rgba(145, 40, 90, 0.2);
 }
+
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-@keyframes pulseSoft {
-  0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(145, 40, 90, 0.22); }
-  50% { transform: scale(1.04); box-shadow: 0 8px 26px rgba(201, 164, 106, 0.45); }
+  50% { transform: translateY(-6px); }
 }
 
 /* ABOUT & FOOTER */
@@ -358,7 +365,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 }
 .close:hover { transform: scale(1.06); }
 
-/* Book Container */
 .book-stage {
   position: relative;
   display: flex;
@@ -373,7 +379,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   perspective: 1800px;
 }
 
-/* Layered page edge thickness effect on the right */
 .book::before {
   content: "";
   position: absolute;
@@ -387,7 +392,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   z-index: 0;
 }
 
-/* Silk Ribbon Bookmark hanging from bottom */
 .ribbon-tail {
   position: absolute;
   bottom: -26px;
@@ -400,7 +404,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   z-index: 0;
 }
 
-/* Rose-Gold Pen tucked in loop on the right */
 .diary-pen {
   position: absolute;
   right: -18px;
@@ -414,7 +417,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   transition: opacity 0.5s ease;
 }
 .diary-pen::before {
-  /* Rose bud finial */
   content: "";
   position: absolute;
   top: -12px;
@@ -426,7 +428,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   border-bottom: 3px solid var(--gold);
 }
 .diary-pen::after {
-  /* Gold clip */
   content: "";
   position: absolute;
   top: 10px;
@@ -438,7 +439,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 }
 .book.is-open .diary-pen { opacity: 0; pointer-events: none; }
 
-/* LUXE BLUSH LEATHER COVER */
 .cover {
   position: absolute;
   inset: 0;
@@ -450,19 +450,16 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  /* Soft pebbled pink leather texture */
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 55%),
     linear-gradient(145deg, #F5B8CE 0%, #ECA0BC 55%, #DF89AA 100%);
   box-shadow:
-    inset 12px 0 18px rgba(155, 55, 95, 0.22), /* Spine crease */
+    inset 12px 0 18px rgba(155, 55, 95, 0.22),
     inset -2px 0 4px rgba(255, 255, 255, 0.45),
     0 24px 48px rgba(120, 35, 72, 0.32);
   transform-origin: left center;
   transition: transform 1.25s cubic-bezier(0.64, 0.04, 0.22, 1), opacity 0.45s ease 0.85s;
 }
-
-/* Stitched Leather Perimeter + Gold Filigree Frame */
 .cover::before {
   content: "";
   position: absolute;
@@ -480,23 +477,14 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   box-shadow: inset 0 0 0 3px rgba(255, 246, 230, 0.15);
   pointer-events: none;
 }
-
 .cover.open {
   transform: rotateY(-172deg);
   opacity: 0;
   pointer-events: none;
 }
 
-.cover-top {
-  margin-top: 14px;
-  z-index: 2;
-}
-.cover-crest {
-  width: 64px;
-  height: 22px;
-  margin: 0 auto 4px;
-  opacity: 0.95;
-}
+.cover-top { margin-top: 14px; z-index: 2; }
+.cover-crest { width: 64px; height: 22px; margin: 0 auto 4px; opacity: 0.95; }
 .cover .script {
   color: #FFF9EC;
   font-size: clamp(2.4rem, 7vw, 2.9rem);
@@ -506,14 +494,13 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 .cover-motto {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: #FFF6E6;
   letter-spacing: 0.06em;
   margin-top: 2px;
   text-shadow: 0 1px 2px rgba(140, 50, 85, 0.35);
 }
 
-/* Leather Clasp Strap & 3D Gold Heart Padlock */
 .clasp-assembly {
   position: relative;
   width: 100%;
@@ -537,7 +524,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   padding-left: 14px;
   transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
 }
-/* Gold keeper bar on strap */
 .leather-strap::after {
   content: "";
   position: absolute;
@@ -548,9 +534,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
-.cover.unlocking .leather-strap {
-  transform: translateX(36px);
-}
+.cover.unlocking .leather-strap { transform: translateX(36px); }
 
 .lock {
   position: relative;
@@ -563,10 +547,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 .lock:hover { transform: scale(1.07) rotate(-3deg); }
 .cover.unlocking .lock { transform: scale(1.1) rotate(8deg); }
 
-.cover-bottom {
-  margin-bottom: 10px;
-  z-index: 2;
-}
+.cover-bottom { margin-bottom: 10px; z-index: 2; }
 .cover small {
   display: inline-block;
   color: #FFF9EC;
@@ -593,13 +574,12 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   background-color: var(--paper);
   transform-origin: left center;
   box-shadow:
-    inset 14px 0 22px rgba(160, 85, 115, 0.12), /* Inner book spine shadow */
+    inset 14px 0 22px rgba(160, 85, 115, 0.12),
     inset 0 0 0 1px rgba(201, 164, 106, 0.45),
     0 20px 44px rgba(140, 40, 85, 0.2);
   overflow: hidden;
 }
 
-/* Delicate vertical pink stripe paper from May scrapbook inspo */
 .s0 {
   background-image: repeating-linear-gradient(
     90deg,
@@ -609,7 +589,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
     #F9DCE6 18px
   );
 }
-/* Blank luxury pages (Pages 2, 3, 4) */
 .s-blank {
   background-image:
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7), transparent 80%),
@@ -621,7 +600,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 @keyframes pageOut { to { transform: rotateY(-88deg); opacity: 0; } }
 @keyframes pageIn { from { transform: rotateY(75deg); opacity: 0; } }
 
-/* Page Header Tag */
 .page-tag {
   font-family: var(--serif);
   font-style: italic;
@@ -634,7 +612,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   letter-spacing: 0.05em;
 }
 
-/* Ornate Pink Filigree Photo Frame (clickable to inspect inside!) */
 .frame-card {
   position: relative;
   width: 78%;
@@ -657,7 +634,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
     0 0 0 5px var(--gold),
     0 16px 32px rgba(150, 40, 95, 0.26);
 }
-/* Washi tape accent on top */
 .frame-card::before {
   content: "";
   position: absolute;
@@ -693,7 +669,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   height: 100%;
   object-fit: cover;
 }
-/* Delicate lace SVG illustration placeholder when no photo is uploaded yet */
 .lace-art {
   width: 74%;
   max-width: 150px;
@@ -732,7 +707,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   margin: 2px 0 8px;
 }
 
-/* Blank Future Pages Styling */
 .blank-spread {
   flex: 1;
   width: 100%;
@@ -750,7 +724,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   color: rgba(94, 42, 68, 0.45);
 }
 
-/* Page Navigation */
 .pnav {
   position: fixed;
   bottom: max(18px, env(safe-area-inset-bottom));
@@ -788,7 +761,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 }
 
 /* =========================================
-   4. INTERACTIVE PRODUCT DETAIL SHEET
+   4. INTERACTIVE PRODUCT DETAIL & CLOSE-UP GALLERY
    ========================================= */
 #scrim {
   position: fixed;
@@ -843,7 +816,6 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   margin: 4px 0 14px;
 }
 
-/* Interactive Multi-View Gallery Inside Product Sheet */
 .gallery-stage {
   position: relative;
   width: 100%;
@@ -855,12 +827,15 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   display: grid;
   place-items: center;
   margin-bottom: 10px;
+  cursor: zoom-in;
 }
 .gallery-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s ease;
 }
+.gallery-stage:hover img { transform: scale(1.03); }
 .gallery-placeholder {
   text-align: center;
   padding: 20px;
@@ -880,24 +855,40 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 .gallery-placeholder p {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   color: var(--plum);
 }
+.zoom-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(201, 164, 106, 0.5);
+  color: var(--plum);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* Multi-view strip (4 views) */
 .thumbs {
-  display: flex;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
   margin-bottom: 18px;
 }
 .thumb {
-  flex: 1;
-  padding: 8px 6px;
+  padding: 8px 4px;
   border-radius: 12px;
   border: 1.5px solid #EBC4D3;
   background: #fff;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 400;
   color: var(--plum);
   text-align: center;
+  line-height: 1.2;
   transition: all 0.2s;
 }
 .thumb.on {
@@ -905,6 +896,79 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   background: #FFF2F7;
   color: var(--rose);
   font-weight: 500;
+}
+
+/* Full-screen Up-Close Photo Lightbox */
+#closeupModal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 6vw;
+  background: rgba(52, 20, 36, 0.86);
+  backdrop-filter: blur(4px);
+}
+#closeupModal.show { display: flex; }
+
+.closeup-card {
+  position: relative;
+  width: min(92vw, 480px);
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+.closeup-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fff, #FCE5EE);
+  border: 1px solid #F1C4D5;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+}
+.closeup-viewport.zoomed { cursor: zoom-out; }
+.closeup-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, transform-origin 0.15s ease;
+}
+.closeup-viewport.zoomed img {
+  transform: scale(1.75);
+}
+.closeup-caption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--plum);
+  margin: 12px 0 10px;
+}
+.closeup-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.closeup-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  border: 1px solid #E5B6C8;
+  background: #fff;
+  color: var(--plum);
+}
+.closeup-pill.on {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
 }
 
 .section-lbl {
@@ -919,7 +983,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 }
 .section-lbl span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--rose); }
 
-/* Color Swatches (inspired by Nazra screenshot) */
+/* Black & White Swatch + Classic Shades */
 .swatches {
   display: flex;
   gap: 12px;
@@ -944,7 +1008,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .desc-box {
@@ -993,27 +1057,111 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   font-size: 1.3rem;
 }
 
+/* =========================================
+   5. ENVELOPE TOAST NOTIFICATION (ADD TO CART)
+   ========================================= */
 #toast {
   position: fixed;
   left: 50%;
-  top: max(14px, env(safe-area-inset-top));
-  transform: translate(-50%, -150%);
-  z-index: 70;
-  background: #fff;
-  border: 1px solid rgba(201, 164, 106, 0.45);
-  border-radius: 999px;
-  padding: 8px 10px 8px 20px;
-  box-shadow: 0 10px 30px rgba(150, 40, 95, 0.24);
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  white-space: nowrap;
+  top: max(16px, env(safe-area-inset-top));
+  transform: translate(-50%, -180%);
+  z-index: 75;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  opacity: 0;
 }
-#toast.show { transform: translate(-50%, 0); }
+#toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.env-toast-wrap {
+  position: relative;
+  width: min(88vw, 350px);
+  padding-top: 26px;
+}
+
+/* Card sliding up out of the envelope */
+.env-card {
+  position: relative;
+  z-index: 1;
+  background: #FFFDFB;
+  border: 1px solid rgba(201, 164, 106, 0.55);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(130, 40, 80, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, opacity 0.35s ease 0.16s;
+}
+#toast.open-env .env-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+.env-card-text {
+  text-align: left;
+  line-height: 1.25;
+}
+.env-card-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--plum);
+}
+.env-card-text span {
+  font-size: 0.78rem;
+  color: var(--rose-deep);
+}
+
+/* Envelope body & animated flap */
+.env-shell {
+  position: relative;
+  z-index: 2;
+  margin-top: -8px;
+  background: linear-gradient(165deg, #F7C7D8 0%, #ECA0BC 100%);
+  border: 1px solid rgba(201, 164, 106, 0.55);
+  border-radius: 8px 8px 16px 16px;
+  padding: 10px 14px 12px;
+  box-shadow: 0 10px 24px rgba(130, 40, 80, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.env-flap {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(180deg, #FDE7F0, #F3B6CC);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  transform-origin: bottom center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+#toast.open-env .env-flap {
+  transform: rotateX(165deg);
+  opacity: 0.55;
+}
+.env-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--plum);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 
 /* =========================================
-   5. CHECKOUT
+   6. CHECKOUT & PINK CONFETTI
    ========================================= */
 #checkout {
   position: fixed;
@@ -1064,12 +1212,43 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 }
 .err { color: #B0264F; font-size: 0.9rem; margin-top: 6px; min-height: 1.2em; }
 
+/* Pink Confetti Layer */
+#confettiLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation: confettiFall var(--dur, 2.8s) cubic-bezier(0.22, 0.65, 0.36, 1) forwards;
+}
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(var(--rot, 680deg)) scale(0.85);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
+
+<div id="confettiLayer" aria-hidden="true"></div>
 
 <button class="bag" id="bagBtn" aria-label="Open cart">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9548A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1078,7 +1257,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
   <b id="bagCount"></b>
 </button>
 
-<!-- INTRO STAGE WITH CLICK-TO-OPEN CURTAINS -->
+<!-- INTRO STAGE WITH DIARY-STYLE OPENING COVER -->
 <div id="intro">
   <div class="hero">
     <img src="logo.png" alt="" onerror="this.style.display='none'">
@@ -1088,15 +1267,34 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
     <button class="btn" id="shopBtn">Open the diary</button>
   </div>
 
-  <div class="curtain l"></div>
-  <div class="curtain r"></div>
-  <div class="valance"></div>
+  <div class="opening-trigger" id="openingTrigger" role="button" tabindex="0" aria-label="Tap to open Angel Wears">
+    <div class="opening-folio">
+      <div class="opening-header">
+        <img src="logo.png" alt="" onerror="this.style.display='none'">
+        <div class="script">Angel Wears</div>
+        <div class="opening-sub">Soft · Dreamy · Heavenly</div>
+      </div>
 
-  <div class="curtain-trigger" id="curtainTrigger" role="button" tabindex="0" aria-label="Click to open curtains">
-    <div class="emblem">
-      <img src="logo.png" alt="Angel Wears" onerror="this.style.display='none'">
-      <div class="script">Angel Wears</div>
-      <div class="tap-pill">Tap to open</div>
+      <div class="opening-clasp">
+        <div class="opening-strap"></div>
+        <svg class="opening-seal" viewBox="0 0 64 60">
+          <defs>
+            <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF2CC"/>
+              <stop offset="45%" stop-color="#DFBA74"/>
+              <stop offset="100%" stop-color="#9C7133"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 22V14a10 10 0 0 1 20 0v8" fill="none" stroke="url(#sealGold)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M32 56C10 40 8 20 20 15c6-2.5 10 2 12 6 2-4 6-8.5 12-6 12 5 10 25-12 41z" fill="url(#sealGold)" stroke="#FFF8E6" stroke-width="1"/>
+          <circle cx="32" cy="30" r="2.8" fill="#6E4B1F"/>
+          <path d="M30.6 32h2.8l1 7h-4.8z" fill="#6E4B1F"/>
+        </svg>
+      </div>
+
+      <div class="opening-footer">
+        <span class="tap-pill">Tap to open</span>
+      </div>
     </div>
   </div>
 </div>
@@ -1126,14 +1324,13 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
       <!-- Embossed Leather Cover -->
       <div class="cover" id="cover">
         <div class="cover-top">
-          <!-- Gold Floral Flourish SVG -->
           <svg class="cover-crest" viewBox="0 0 120 36" fill="none">
             <path d="M60 6C52 6 48 16 36 16C24 16 18 10 10 14M60 6C68 6 72 16 84 16C96 16 102 10 110 14" stroke="#F3DFB3" stroke-width="1.5" stroke-linecap="round"/>
             <circle cx="60" cy="18" r="3" fill="#F3DFB3"/>
             <path d="M44 24C50 28 70 28 76 24" stroke="#F3DFB3" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
           <div class="script">Angel Wears</div>
-          <div class="cover-motto">Chapter I · The Collection</div>
+          <div class="cover-motto">Chapter I · Hijabs</div>
         </div>
 
         <div class="clasp-assembly">
@@ -1147,11 +1344,8 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
                   <stop offset="100%" stop-color="#9C7133"/>
                 </linearGradient>
               </defs>
-              <!-- Shackle -->
               <path d="M22 22V14a10 10 0 0 1 20 0v8" fill="none" stroke="url(#goldHeart)" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- Heart Body -->
               <path d="M32 56C10 40 8 20 20 15c6-2.5 10 2 12 6 2-4 6-8.5 12-6 12 5 10 25-12 41z" fill="url(#goldHeart)" stroke="#FFF8E6" stroke-width="1"/>
-              <!-- Keyhole -->
               <circle cx="32" cy="30" r="2.8" fill="#6E4B1F"/>
               <path d="M30.6 32h2.8l1 7h-4.8z" fill="#6E4B1F"/>
             </svg>
@@ -1175,7 +1369,38 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 <div id="scrim"></div>
 <div class="sheet" id="pSheet"></div>
 <div class="sheet" id="cSheet"></div>
-<div id="toast"><span>Added to cart</span><button class="btn sm" id="toastBtn">View cart</button></div>
+
+<!-- ENVELOPE NOTIFICATION -->
+<div id="toast" role="status" aria-live="polite">
+  <div class="env-toast-wrap">
+    <div class="env-card" id="envCard">
+      <div class="env-card-text">
+        <strong id="envCardTitle">Added to cart</strong>
+        <span id="envCardMeta">Lace hijab</span>
+      </div>
+      <button class="btn sm" id="toastBtn">View cart</button>
+    </div>
+    <div class="env-shell">
+      <div class="env-flap"></div>
+      <div class="env-label">
+        <span>✉</span>
+        <span id="envStatusText">Opening envelope…</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UP-CLOSE PHOTO MODAL -->
+<div id="closeupModal" role="dialog" aria-modal="true" aria-label="Up-close photo view">
+  <button class="close" id="closeupClose" aria-label="Close close-up view">×</button>
+  <div class="closeup-card">
+    <div class="closeup-viewport" id="closeupViewport" title="Tap to zoom in/out">
+      <div id="closeupMedia"></div>
+    </div>
+    <div class="closeup-caption" id="closeupCaption"></div>
+    <div class="closeup-dots" id="closeupDots"></div>
+  </div>
+</div>
 
 <!-- CHECKOUT -->
 <div id="checkout">
@@ -1212,7 +1437,7 @@ body.ready .bag, body.noscroll .bag { opacity: 1; pointer-events: auto; }
 /* ---- EDIT THESE ---- */
 const WA = "20XXXXXXXXXX"; // Your WhatsApp number with country code, no + or spaces
 
-// Page 1 is your Lace Hijab. Pages 2–4 stay cleanly blank until you add future drops.
+// Page 1 is your Lace Hijab with 4 close-up gallery views + Black & White shade options.
 const PAGES = [
   {
     type: "product",
@@ -1221,13 +1446,14 @@ const PAGES = [
     img: "", // Main cover image path, e.g. "images/lace-hijab-main.jpg"
     views: [
       { label: "Full Drape", img: "", caption: "Soft, lightweight flow with delicate floral lace trim along the edges." },
-      { label: "Lace Detail", img: "", caption: "Intricate scalloped Chantilly-style lace border crafted for an angelic frame." },
-      { label: "Fabric Texture", img: "", caption: "Breathable, non-slip sheer-matte weave that drapes effortlessly." }
+      { label: "Lace Trim", img: "", caption: "Close-up of the scalloped lace border crafted for an angelic frame." },
+      { label: "Weave & Sheer", img: "", caption: "Up-close look at the breathable, lightweight drape texture." },
+      { label: "Edge Finish", img: "", caption: "Detailed look at the neat stitched edge and soft fall." }
     ],
     colors: [
+      { name: "Black / White", hex: "linear-gradient(135deg, #111111 0% 50%, #FFFFFF 50% 100%)" },
       { name: "Ivory Pearl", hex: "#FAF5EE" },
-      { name: "Blush Pink", hex: "#F5C6D6" },
-      { name: "Champagne", hex: "#EAD7C3" }
+      { name: "Blush Pink", hex: "#F5C6D6" }
     ],
     description: "Our signature Angel Wears lace hijab—designed with a featherlight, breathable drape and finished with romantic scalloped lace trim.",
     highlights: [
@@ -1249,16 +1475,19 @@ const $ = s => document.querySelector(s);
 const money = n => n ? n + " EGP" : "Price soon";
 let cart = [], idx = 0, busy = false, cur = 0, selectedColor = "", activeView = 0;
 
-/* 1. CLICK-TO-OPEN CURTAINS */
-const intro = $("#intro"), curtainTrigger = $("#curtainTrigger");
-function openCurtains() {
-  if (intro.classList.contains("opened")) return;
-  intro.classList.add("opened");
-  document.body.classList.add("ready");
+/* 1. DIARY-INSPIRED OPENING DOOR */
+const intro = $("#intro"), openingTrigger = $("#openingTrigger");
+function openStage() {
+  if (intro.classList.contains("opened") || intro.classList.contains("opening")) return;
+  intro.classList.add("opening");
+  setTimeout(() => {
+    intro.classList.add("opened");
+    document.body.classList.add("ready");
+  }, 550);
 }
-curtainTrigger.addEventListener("click", openCurtains);
-curtainTrigger.addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCurtains(); }
+openingTrigger.addEventListener("click", openStage);
+openingTrigger.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStage(); }
 });
 
 /* 2. SHEETS */
@@ -1292,7 +1521,7 @@ function renderPage(anim) {
   if (item.type === "product") {
     leaf.className = "leaf s0" + (anim ? " in" : "");
     leaf.innerHTML = `
-      <div class="page-tag">Page 01 · Signature Piece</div>
+      <div class="page-tag">Page 01 · Hijabs</div>
       <div class="frame-card" data-inspect="${idx}" role="button" tabindex="0" aria-label="Inspect ${item.name}">
         <div class="pic">
           ${item.img ? `<img src="${item.img}" alt="${item.name}">` : `${lacePlaceholderSVG}<span class="pic-hint">Tap to look inside</span>`}
@@ -1370,10 +1599,13 @@ leaf.addEventListener("keydown", e => {
 });
 
 addEventListener("keydown", e => {
-  if (e.key === "Escape") closeSheets();
+  if (e.key === "Escape") {
+    closeCloseup();
+    closeSheets();
+  }
 });
 
-/* 4. INTERACTIVE "SEE INSIDE" PRODUCT SHEET (NO SIZE SELECTOR) */
+/* 4. PRODUCT SHEET & UP-CLOSE PHOTO GALLERY */
 function openProduct(i) {
   cur = i;
   const p = PAGES[i];
@@ -1381,6 +1613,15 @@ function openProduct(i) {
   activeView = 0;
   renderProductSheet();
   openSheet($("#pSheet"));
+}
+
+function renderViewMedia(p, v) {
+  if (v.img) return `<img src="${v.img}" alt="${p.name} - ${v.label}">`;
+  return `
+    <div class="gallery-placeholder">
+      <div class="view-badge">${v.label}</div>
+      <p>${v.caption}</p>
+    </div>`;
 }
 
 function renderProductSheet() {
@@ -1392,14 +1633,9 @@ function renderProductSheet() {
     <h3>${p.name}</h3>
     <div class="pr">${money(p.price)}</div>
 
-    <div class="gallery-stage">
-      ${v.img
-        ? `<img src="${v.img}" alt="${p.name} - ${v.label}">`
-        : `<div class="gallery-placeholder">
-            <div class="view-badge">${v.label}</div>
-            <p>${v.caption}</p>
-           </div>`
-      }
+    <div class="gallery-stage" id="galleryStage" title="Tap to view up close">
+      ${renderViewMedia(p, v)}
+      <span class="zoom-tag">Up close</span>
     </div>
 
     <div class="thumbs">
@@ -1431,7 +1667,84 @@ function renderProductSheet() {
   `;
 }
 
+/* Lightbox Up-Close Viewer */
+const closeupModal = $("#closeupModal");
+const closeupViewport = $("#closeupViewport");
+
+function openCloseup(viewIndex = activeView) {
+  activeView = viewIndex;
+  const p = PAGES[cur];
+  const v = p.views[activeView];
+  closeupViewport.classList.remove("zoomed");
+  $("#closeupMedia").innerHTML = renderViewMedia(p, v);
+  $("#closeupCaption").textContent = `${v.label} — ${v.caption}`;
+  $("#closeupDots").innerHTML = p.views.map((vw, k) => `
+    <button class="closeup-pill${k === activeView ? " on" : ""}" data-closeup-idx="${k}">${vw.label}</button>
+  `).join("");
+  closeupModal.classList.add("show");
+  renderProductSheet();
+}
+
+function closeCloseup() {
+  closeupModal.classList.remove("show");
+  closeupViewport.classList.remove("zoomed");
+}
+
+$("#closeupClose").onclick = closeCloseup;
+closeupModal.addEventListener("click", e => {
+  if (e.target === closeupModal) closeCloseup();
+});
+closeupViewport.addEventListener("click", () => {
+  closeupViewport.classList.toggle("zoomed");
+});
+closeupViewport.addEventListener("mousemove", e => {
+  if (!closeupViewport.classList.contains("zoomed")) return;
+  const rect = closeupViewport.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+  const img = closeupViewport.querySelector("img");
+  if (img) img.style.transformOrigin = `${x}% ${y}%`;
+});
+$("#closeupDots").addEventListener("click", e => {
+  const pill = e.target.closest("[data-closeup-idx]");
+  if (pill) openCloseup(+pill.dataset.closeupIdx);
+});
+
+/* 5. ENVELOPE NOTIFICATION (ADD TO CART) & CART */
+const total = () => cart.reduce((a, x) => a + PAGES[x.i].price * x.q, 0);
+function updateCount() {
+  const n = cart.reduce((a, x) => a + x.q, 0);
+  $("#bagCount").textContent = n || "";
+}
+
+let toastTimer, openEnvTimer;
+function showEnvelopeToast(itemName, shadeName) {
+  const t = $("#toast");
+  clearTimeout(toastTimer);
+  clearTimeout(openEnvTimer);
+
+  $("#envCardTitle").textContent = "Added to cart";
+  $("#envCardMeta").textContent = `${itemName} · ${shadeName}`;
+  $("#envStatusText").textContent = "Envelope opened";
+
+  t.classList.remove("open-env");
+  t.classList.add("show");
+
+  openEnvTimer = setTimeout(() => {
+    t.classList.add("open-env");
+  }, 120);
+
+  toastTimer = setTimeout(() => {
+    t.classList.remove("open-env");
+    setTimeout(() => t.classList.remove("show"), 420);
+  }, 3200);
+}
+
 $("#pSheet").addEventListener("click", e => {
+  if (e.target.closest("#galleryStage")) {
+    openCloseup(activeView);
+    return;
+  }
   const vwBtn = e.target.closest("[data-view]");
   if (vwBtn) {
     activeView = +vwBtn.dataset.view;
@@ -1445,27 +1758,14 @@ $("#pSheet").addEventListener("click", e => {
     return;
   }
   if (e.target.id === "addBtn") {
+    const p = PAGES[cur];
     const existing = cart.find(x => x.i === cur && x.c === selectedColor);
     existing ? existing.q++ : cart.push({ i: cur, c: selectedColor, q: 1 });
     updateCount();
     closeSheets();
-    showToast();
+    showEnvelopeToast(p.name, selectedColor);
   }
 });
-
-/* 5. CART */
-const total = () => cart.reduce((a, x) => a + PAGES[x.i].price * x.q, 0);
-function updateCount() {
-  const n = cart.reduce((a, x) => a + x.q, 0);
-  $("#bagCount").textContent = n || "";
-}
-let tt;
-function showToast() {
-  const t = $("#toast");
-  t.classList.add("show");
-  clearTimeout(tt);
-  tt = setTimeout(() => t.classList.remove("show"), 3200);
-}
 
 function cartView() {
   const c = $("#cSheet");
@@ -1492,7 +1792,11 @@ function cartView() {
 }
 
 $("#bagBtn").onclick = cartView;
-$("#toastBtn").onclick = () => { $("#toast").classList.remove("show"); cartView(); };
+$("#toastBtn").onclick = () => {
+  const t = $("#toast");
+  t.classList.remove("open-env", "show");
+  cartView();
+};
 
 $("#cSheet").addEventListener("click", e => {
   const b = e.target.closest("[data-k]");
@@ -1509,7 +1813,28 @@ $("#cSheet").addEventListener("click", e => {
   }
 });
 
-/* 6. CHECKOUT */
+/* 6. PINK CONFETTI & CHECKOUT */
+const PINK_CONFETTI = ["#F8D3E0", "#F1B3CA", "#E392B2", "#C9548A", "#FF9EC4", "#FFE6F0"];
+function launchPinkConfetti(count = 75) {
+  const layer = $("#confettiLayer");
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    const sizeW = 7 + Math.random() * 7;
+    const sizeH = 10 + Math.random() * 10;
+    piece.style.left = (Math.random() * 100) + "vw";
+    piece.style.width = sizeW + "px";
+    piece.style.height = sizeH + "px";
+    piece.style.background = PINK_CONFETTI[Math.floor(Math.random() * PINK_CONFETTI.length)];
+    piece.style.setProperty("--drift", ((Math.random() - 0.5) * 160).toFixed(0) + "px");
+    piece.style.setProperty("--rot", (360 + Math.random() * 720).toFixed(0) + "deg");
+    piece.style.setProperty("--dur", (2.2 + Math.random() * 1.6).toFixed(2) + "s");
+    piece.style.animationDelay = (Math.random() * 0.45).toFixed(2) + "s";
+    layer.appendChild(piece);
+    setTimeout(() => piece.remove(), 4300);
+  }
+}
+
 $("#gov").innerHTML = `<option value="">Select your governorate</option>` + GOV.map(g => `<option>${g}</option>`).join("");
 $("#area").innerHTML = `<option value="">Select your area</option>` + AREAS.map(a => `<option>${a}</option>`).join("");
 $("#gov").onchange = e => {
@@ -1548,6 +1873,10 @@ $("#coForm").onsubmit = e => {
     return;
   }
   err.textContent = "";
+
+  // Trigger pink confetti on order confirmation before opening WhatsApp
+  launchPinkConfetti(85);
+
   const L = [
     "New order — Angel Wears", "",
     ...cart.map(x => `- ${PAGES[x.i].name} (${x.c}) × ${x.q}`), "",
@@ -1564,7 +1893,10 @@ $("#coForm").onsubmit = e => {
     v("lm") && `Details: ${v("lm")}`,
     v("nt") && `Notes: ${v("nt")}`
   ].filter(x => x !== "" && x !== false || x === "");
-  location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(L.join("\n"));
+
+  setTimeout(() => {
+    location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(L.join("\n"));
+  }, 650);
 };
 </script>
 </body>
