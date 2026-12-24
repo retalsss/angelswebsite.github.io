@@ -1,25 +1,20 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build index.html</title>
-<body style="font:18px/1.6 system-ui;max-width:460px;margin:auto;padding:24px">
-<h1>Build your index.html</h1><p>Choose your current shop file. A fixed copy named index.html will download.</p>
-<input type="file" id="f" accept=".html,.htm,.txt"><p id="m" role="status"></p>
-<script>
-const FIX = "/* Angel Wears fixes. Load AFTER the page's own <script>. */\nFB.db = \"https://angel-stamp-default-rtdb.europe-west1.firebasedatabase.app\";\nFB.key = \"AIzaSyBWU_lAvOk9oQ2BQOZfbKnzkpKRmgjPlWE\";\n\n/* close-up photos get a sized box; cart button no longer overlaps checkout */\ndocument.head.insertAdjacentHTML(\"beforeend\", `<style>\n#closeupMedia{position:absolute;inset:0;display:grid;place-items:center}\nbody:has(#checkout.show) .bag{display:none}\n.btn:disabled{opacity:.55;pointer-events:none}\n<\/style>`);\n\n/* angel button opens the founder portal */\n$(\"#adminBtn\").onclick = () => location.href = \"founder.html\";\n\n/* prices and sold-out state set in the portal */\nfunction loadShop() {\n  return fetch(FB.db + \"/shop.json\").then(r => r.ok ? r.json() : null).then(s => {\n    PAGES.forEach((p, i) => {\n      const d = s && s[\"p\" + i];\n      if (d) { p.price = Number(d.price) || 0; p.sold = !!d.sold; }\n    });\n    if ($(\"#journal\").classList.contains(\"show\")) renderPage(false);\n  }).catch(() => {});\n}\nloadShop();\n\nconst baseSheet = renderProductSheet;\nrenderProductSheet = function () {\n  baseSheet();\n  if (PAGES[cur].sold) { $(\"#addBtn\").disabled = true; $(\"#addBtn\").textContent = \"Sold out\"; }\n};\n\nconst sendBtn = $(\"#coForm button[type=submit]\");\nconst baseCheckout = openCheckout;\nopenCheckout = function () {\n  $(\"#err\").textContent = \"\"; sendBtn.disabled = false; sendBtn.textContent = \"Place order\";\n  baseCheckout();\n};\n\n/* save first, confirm, then WhatsApp */\n$(\"#coForm\").onsubmit = async e => {\n  e.preventDefault();\n  if (sendBtn.disabled) return;\n  const v = id => $(\"#\" + id).value.trim(), err = $(\"#err\");\n  const phone = v(\"ph\").replace(/[\\s-]/g, \"\");\n  if (!cart.length) return err.textContent = \"Your cart is empty.\";\n  if (!v(\"fn\") || !phone || !v(\"area\") || !v(\"st\")) return err.textContent = \"Please fill the fields marked with *.\";\n  if (!/^01[0125]\\d{8}$/.test(phone)) return err.textContent = \"Enter a valid Egyptian mobile number, like 01012345678.\";\n  err.textContent = \"\"; sendBtn.disabled = true; sendBtn.textContent = \"Sending\u2026\";\n  await loadShop();\n  const gone = cart.find(x => PAGES[x.i].sold);\n  if (gone) { sendBtn.textContent = \"Place order\"; sendBtn.disabled = false; return err.textContent = PAGES[gone.i].name + \" is sold out. Remove it from your cart.\"; }\n  const o = {\n    t: Date.now(), status: \"New\", name: v(\"fn\"), phone, area: v(\"area\"), street: v(\"st\"),\n    building: v(\"bd\"), floor: v(\"fl\"), apt: v(\"ap\"), details: v(\"lm\"), notes: v(\"nt\"),\n    subtotal: money(total()), items: cart.map(x => `${PAGES[x.i].name} (${x.c}) \u00d7 ${x.q}`)\n  };\n  let saved = false;\n  try {\n    const c = new AbortController(); setTimeout(() => c.abort(), 10000);\n    saved = (await fetch(FB.db + \"/orders.json\", { method: \"POST\", body: JSON.stringify(o), signal: c.signal })).ok;\n  } catch (_) {}\n  const hasWA = /^\\d{10,15}$/.test(WA);\n  if (!saved && !hasWA) {\n    sendBtn.disabled = false; sendBtn.textContent = \"Place order\";\n    return err.textContent = \"Your order was not sent. Check your connection and try again.\";\n  }\n  const msg = [\"New order \u2014 Angel Wears\", \"\", ...o.items, \"\", \"Subtotal: \" + o.subtotal, \"Cash on delivery\", \"\",\n    \"Name: \" + o.name, \"Phone: \" + o.phone, `Address: ${o.area}, ${o.street}, building ${o.building || \"-\"}, floor ${o.floor || \"-\"}, apt ${o.apt || \"-\"}`,\n    o.details, o.notes].join(\"\\n\");\n  const url = \"https://wa.me/\" + WA + \"?text=\" + encodeURIComponent(msg);\n  pinkConfetti(140);\n  cart = []; updateCount(); sendBtn.textContent = saved ? \"Order placed\" : \"Send it on WhatsApp\";\n  err.innerHTML = (saved ? \"Thank you! Your order is in.\" : \"Please send your order on WhatsApp to finish.\") +\n    (hasWA ? ` <a href=\"${esc(url)}\">Open WhatsApp<\/a>` : \"\");\n  if (hasWA) setTimeout(() => location.href = url, 2600);\n};\n";
-function build(src) {
-  const end = src.lastIndexOf("</body>");
-  if (end < 0 || !src.includes('id="coForm"')) throw "That is not the complete shop code. Choose the whole file.";
-  if (src.includes("/* Angel Wears fixes.")) throw "This file already has the fixes.";
-  return (src.slice(0, end) + "<scr" + "ipt>\n" + FIX + "</scr" + "ipt>\n" + src.slice(end)).replace(/<script src="fixes\.js"><\/script>/g, "");
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "orders": {
+      ".read": "auth.uid === 'YOUR_UID'",
+      "$id": {
+        ".write": "auth.uid === 'YOUR_UID' || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['name','phone','t'])"
+      }
+    },
+    "shop": {
+      ".read": true,
+      ".write": "auth.uid === 'YOUR_UID'"
+    }
+  }
 }
-document.getElementById("f").onchange = async e => {
-  const m = document.getElementById("m");
-  try {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([build(await e.target.files[0].text())], { type: "text/html" }));
-    a.download = "index.html"; a.click(); m.textContent = "Done. Check your downloads for index.html.";
-  } catch (x) { m.textContent = x; }
-};
-</script>
-
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Angel Wears founder portal</title>
